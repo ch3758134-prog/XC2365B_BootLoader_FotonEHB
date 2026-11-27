@@ -1,10 +1,10 @@
 /*----------------------------------------------------------------------------------------------------*/
 /*
-File Name£º  	uds_AES_Self.c
-Author£º        	ÈÎÖÇÇ¿
-Version£º      	V1.00.0000
-Comment£º  	¶¨ÒåAESËã·¨º¯Êı
-History£º   	V1.00.0000      	20140122                            ³õÊ¼°æ±¾
+File Nameï¼š  	uds_AES_Self.c
+Authorï¼š        	ä»»æ™ºå¼º
+Versionï¼š      	V1.00.0000
+Commentï¼š  	å®šä¹‰AESç®—æ³•å‡½æ•°
+Historyï¼š   	V1.00.0000      	20140122                            åˆå§‹ç‰ˆæœ¬
 
 */
 #include "Uds_User_Include.h"
@@ -80,7 +80,7 @@ u8 seedToKey_FotonEHB(u8 *seed, u8 length, u8 *key)
 	c = 0x2A;
 	d = 0x3B;
 
-	/*¼ÆËãKey*/
+	/*è®¡ç®—Key*/
 	key[0] = (a * (seed[0] * seed[0])) + (b * (seed[1] * seed[1])) + (c * (seed[0] * seed[1]));
 	key[1] = (a * seed[0]) + (b * seed[1]) + (d * (seed[0] * seed[1]));
 	key[2] = (a * (seed[2] * seed[3])) + (b * (seed[3] * seed[3])) + (c * (seed[2] * seed[3]));
@@ -91,7 +91,6 @@ u8 seedToKey_FotonEHB(u8 *seed, u8 length, u8 *key)
 
 
 
-#pragma section code=boot_crypto_{name}
 
 /* SHA256 + RSA-2048 PKCS#1 v1.5 verification */
 #define RSA2048_LIMBS 128U
@@ -481,4 +480,3 @@ boolean AppSignature_Verify(const uint8 *signature, const uint8 *digest)
                                 appRsa2048N0Prime, appRsa2048Exponent);
 }
 
-#pragma endsection
