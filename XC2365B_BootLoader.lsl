@@ -29,13 +29,7 @@ section_setup ::code
 	}
 }
 
-section_layout ::code
-{
-	group ( run_addr = 0xC4E000, ordered )
-	{
-		select "boot_crypto_*";
-	}
-}
+// SHA-256 and RSA-2048 functions now use the regular Bootloader code allocation.
 
 // Define the system stack
 section_layout ::shuge (direction = high_to_low)
