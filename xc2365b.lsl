@@ -93,7 +93,7 @@ derivative xc2365b
 		mau	= 8;
 		type	= rom;
 		size	= 256k;
-		map C0 ( dest=bus:xc16x:address, src_offset = 0x000000, dest_offset = 0xC00000, size = 60k );
+		map C0 ( dest=bus:xc16x:address, src_offset = 0x000000, dest_offset = 0xC00000, size = 24k );
 		//map C1 ( dest=bus:xc16x:address, src_offset = 0x010000, dest_offset = 0xC10000, size = 192k );
 	}
 	

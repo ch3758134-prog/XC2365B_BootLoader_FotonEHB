@@ -1,26 +1,26 @@
 
 #include "Uds_User_Include.h"
 
-Struct_Uds_SID_RD_Info	st_Uds_SID_RD_Info;	/*UDS SID_RDÐÅÏ¢*/
+Struct_Uds_SID_RD_Info	st_Uds_SID_RD_Info;	/*UDS SID_RDä¿¡æ¯*/
 
-uint32 ui32_ReqDownloadMemAddr;		/*ÏÂÔØµØÖ·*/
-uint32 ui32_ReqDownloadMemSize;		/*ÏÂÔØÊý¾Ý³¤¶È*/
+uint32 ui32_ReqDownloadMemAddr;		/*ä¸‹è½½åœ°å€*/
+uint32 ui32_ReqDownloadMemSize;		/*ä¸‹è½½æ•°æ®é•¿åº¦*/
 
 /*************************************************************************/
 /*
 Function:		void UdsFunc_SID_RD_Callback
 				(uint8 *ui8_pInd, uint8 *ui8_pRes, uint16 *ui16_pResLen)
 
-Description: 	´Ëº¯ÊýÓÃÓÚSID_RD·þÎñ»Øµ÷
+Description: 	æ­¤å‡½æ•°ç”¨äºŽSID_RDæœåŠ¡å›žè°ƒ
 
-Parameters: 	ui8_pInd(²»º¬SID)
-				ui8_pRes(²»º¬SID)
+Parameters: 	ui8_pInd(ä¸å«SID)
+				ui8_pRes(ä¸å«SID)
 				ui16_pResLen
 
 Return:       	boolean
 
-Return Values:  E_OK		ÈÎÎñÍê³É
-				E_NOT_OK	ÈÎÎñÎ´Íê³É
+Return Values:  E_OK		ä»»åŠ¡å®Œæˆ
+				E_NOT_OK	ä»»åŠ¡æœªå®Œæˆ
 
 Remarks:
 
@@ -34,21 +34,23 @@ boolean UdsFunc_SID_RD_Callback
 	//uint8 flashAim=0;
 	if((st_Uds_SID_TD_Info.b_FlashDrvValidFlag == FALSE) || (st_Uds_SID_TD_Info.b_FlashEraseFinishFlag == TRUE))
 	{
-		if(st_Uds_SID_RD_Info.b_ReqDownloadFlag == FALSE)	/*ÅÐ¶ÏÊÇ·ñÓÐdownloadÕýÔÚ´¦Àí*/
+		if(st_Uds_SID_RD_Info.b_ReqDownloadFlag == FALSE)	/*åˆ¤æ–­æ˜¯å¦æœ‰downloadæ­£åœ¨å¤„ç†*/
 		{
-			//È¡downloadµØÖ·
+			//å–downloadåœ°å€
 			ui32_ReqDownloadMemAddr = (uint32)ui8_pInd[2U] * 0x100U * 0x100U * 0x100U;
 			ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[3U] * 0x100U * 0x100U;
 			ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[4U] * 0x100U;
 			ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[5U];
 
-			//È¡download³¤¶È
+			//å–downloadé•¿åº¦
 			ui32_ReqDownloadMemSize = (uint32)ui8_pInd[6U] * 0x100U * 0x100U * 0x100U;;
 			ui32_ReqDownloadMemSize += (uint32)ui8_pInd[7U] * 0x100U * 0x100U;
 			ui32_ReqDownloadMemSize += (uint32)ui8_pInd[8U] * 0x100U;
 			ui32_ReqDownloadMemSize += (uint32)ui8_pInd[9U];
 
-			if (((ui32_ReqDownloadMemAddr >= FLASH_APPENTRY_ADDRESS) && ((ui32_ReqDownloadMemAddr + ui32_ReqDownloadMemSize)  <= FLASH_LIMIT_ADDRESS))
+			if (((Get_BootProtocolType() == BootProtocolCortex) ?
+                 FLASH_APP_RANGE_VALID(ui32_ReqDownloadMemAddr, ui32_ReqDownloadMemSize) :
+                 FLASH_MANU_DOWNLOAD_RANGE_VALID(ui32_ReqDownloadMemAddr, ui32_ReqDownloadMemSize))
 				|| ((ui32_ReqDownloadMemAddr == BSL_FLS_DRV_START) && ((ui32_ReqDownloadMemAddr + ui32_ReqDownloadMemSize)  <= BSL_FLS_DRV_END)))
 			{
 				st_Uds_SID_RD_Info.ui16_PageSize  = PAGE_SIZE;
@@ -69,14 +71,14 @@ boolean UdsFunc_SID_RD_Callback
                     {
                         Uds_AppSha256_Reset();
                     }
-					st_Uds_SID_RD_Info.b_ReqDownloadFlag = TRUE;		/*RequestDownloadÃüÁîÍê³É*/
-					st_Uds_SID_TD_Info.b_TransferDataFlag = FALSE;		/*TransferData×´Ì¬ÇåÁã*/
-					ui8_NewBlockSequenceCounter = 0x01U;				/*½ÓÊÕµ½requestdownloadÃüÁî£¬³õÊ¼»¯Îª0x01*/
-					ui8_LastBlockSequenceCounter = 0x01U;				/*½ÓÊÕµ½requestdownloadÃüÁî£¬³õÊ¼»¯Îª0x01*/
+					st_Uds_SID_RD_Info.b_ReqDownloadFlag = TRUE;		/*RequestDownloadå‘½ä»¤å®Œæˆ*/
+					st_Uds_SID_TD_Info.b_TransferDataFlag = FALSE;		/*TransferDataçŠ¶æ€æ¸…é›¶*/
+					ui8_NewBlockSequenceCounter = 0x01U;				/*æŽ¥æ”¶åˆ°requestdownloadå‘½ä»¤ï¼Œåˆå§‹åŒ–ä¸º0x01*/
+					ui8_LastBlockSequenceCounter = 0x01U;				/*æŽ¥æ”¶åˆ°requestdownloadå‘½ä»¤ï¼Œåˆå§‹åŒ–ä¸º0x01*/
 
-					if(Get_BootProtocolType() == BootProtocolCortex) //COTEXRµÄÕï¶ÏÐ­Òé
+					if(Get_BootProtocolType() == BootProtocolCortex) //COTEXRçš„è¯Šæ–­åè®®
 					{
-						/*»ØÓ¦Êý¾Ý*/
+						/*å›žåº”æ•°æ®*/
 						ui16_pResLen[0U] = 5U;
 						ui8_pRes[0U] = 0x20U;
 						ui8_pRes[1U] = 0;
@@ -92,26 +94,26 @@ boolean UdsFunc_SID_RD_Callback
 						ui8_pRes[2U] = (st_Uds_SID_RD_Info.ui16_PageSize + 2U) & 0xFFU;
 					}
 
-					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕýÏìÓ¦*/
+					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 				}
-				else	//Êý¾ÝÔ½½ç´íÎó
+				else	//æ•°æ®è¶Šç•Œé”™è¯¯
 				{
-					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*Êý¾ÝÔ½½ç´íÎóÏìÓ¦*/
+					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 				}
 			}
 			else
 			{
-				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*Êý¾ÝÔ½½ç´íÎóÏìÓ¦*/
+				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 			}
 		}
-		else	/*ÉÏÒ»×édownloadÎ´Íê³É£¬²»½ÓÊÜÐÂµÄdownload*/
+		else	/*ä¸Šä¸€ç»„downloadæœªå®Œæˆï¼Œä¸æŽ¥å—æ–°çš„download*/
 		{
-			st_Uds_Response.ui8_ResCode = UDS_RES_CODE_UDNA;	/*²»½ÓÊÜupload»òdownloadÏìÓ¦*/
+			st_Uds_Response.ui8_ResCode = UDS_RES_CODE_UDNA;	/*ä¸æŽ¥å—uploadæˆ–downloadå“åº”*/
 		}
 	}
-	else	/*ÉÏÒ»×édownloadÎ´Íê³É£¬²»½ÓÊÜÐÂµÄdownload*/
+	else	/*ä¸Šä¸€ç»„downloadæœªå®Œæˆï¼Œä¸æŽ¥å—æ–°çš„download*/
 	{
-		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_UDNA;	/*²»½ÓÊÜupload»òdownloadÏìÓ¦*/
+		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_UDNA;	/*ä¸æŽ¥å—uploadæˆ–downloadå“åº”*/
 	}
 	b_Return = E_OK;
 

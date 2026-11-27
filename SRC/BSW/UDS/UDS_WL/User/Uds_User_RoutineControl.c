@@ -101,16 +101,16 @@ static boolean AppSignature_CheckFromFlash(void)
 Function:		void UdsFunc_SID_RC_DID_Callback
 				(uint8 *ui8_pInd, uint8 *ui8_pRes, uint16 *ui16_pResLen)
 
-Description: 	´Ëº¯ÊıÓÃÓÚSID_RC_DID·şÎñ»Øµ÷
+Description: 	æ­¤å‡½æ•°ç”¨äºSID_RC_DIDæœåŠ¡å›è°ƒ
 
-Parameters: 	ui8_pInd(²»º¬SID¡¢ControlOptionºÍºÍDID)
-				ui8_pRes(²»º¬SID¡¢ControlOptionºÍºÍDID)
+Parameters: 	ui8_pInd(ä¸å«SIDã€ControlOptionå’Œå’ŒDID)
+				ui8_pRes(ä¸å«SIDã€ControlOptionå’Œå’ŒDID)
 				ui16_pResLen
 
 Return:       	boolean
 
-Return Values:  E_OK		ÈÎÎñÍê³É
-				E_NOT_OK	ÈÎÎñÎ´Íê³É
+Return Values:  E_OK		ä»»åŠ¡å®Œæˆ
+				E_NOT_OK	ä»»åŠ¡æœªå®Œæˆ
 
 Remarks:
 
@@ -191,15 +191,15 @@ boolean UdsFunc_SID_RC_DID_0203_Callback
 {
 	boolean	b_Return;
 #if 1
-	/*»ØÓ¦Êı¾İ*/
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_SNSIAS;//Ö§³Ö,bootloadÏÂ²»Ö§³Ö¸ÃÃüÁî
-	//st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+	/*å›åº”æ•°æ®*/
+	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_SNSIAS;//æ”¯æŒ,bootloadä¸‹ä¸æ”¯æŒè¯¥å‘½ä»¤
+	//st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 
 #else
-	/*»ØÓ¦Êı¾İ*/
+	/*å›åº”æ•°æ®*/
 	ui16_pResLen[0U] = 1U;
 	ui8_pRes[0U] = 0x00;
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 #endif
 	b_Return = E_OK;
 
@@ -212,15 +212,15 @@ boolean UdsFunc_SID_RC_DID_FF00_Callback_CX
 	boolean	b_Return;
 	boolean rst;
 
-	if(st_Uds_SID_RD_Info.b_ReqDownloadFlag == FALSE)	/*ÅĞ¶ÏÊÇ·ñÓĞdownloadÕıÔÚ´¦Àí*/
+	if(st_Uds_SID_RD_Info.b_ReqDownloadFlag == FALSE)	/*åˆ¤æ–­æ˜¯å¦æœ‰downloadæ­£åœ¨å¤„ç†*/
 	{
-		//È¡downloadµØÖ·
+		//å–downloadåœ°å€
 		ui32_ReqDownloadMemAddr = (uint32)ui8_pInd[0U] * 0x100U * 0x100U * 0x100U;
 		ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[1U] * 0x100U * 0x100U;
 		ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[2U] * 0x100U;
 		ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[3U];
 
-		//È¡download³¤¶È
+		//å–downloadé•¿åº¦
 		ui32_ReqDownloadMemSize = (uint32)ui8_pInd[4U] * 0x100U * 0x100U * 0x100U;;
 		ui32_ReqDownloadMemSize += (uint32)ui8_pInd[5U] * 0x100U * 0x100U;
 		ui32_ReqDownloadMemSize += (uint32)ui8_pInd[6U] * 0x100U;
@@ -230,37 +230,37 @@ boolean UdsFunc_SID_RC_DID_FF00_Callback_CX
 //		if((st_Uds_SID_RD_Info.ui16_PageSize != INVALID_PAGE_SIZE))
 //		{
 
-		st_Uds_SID_RD_Info.b_ReqDownloadFlag = FALSE;		/*RequestDownloadÃüÁîÍê³É*/
-		st_Uds_SID_TD_Info.b_TransferDataFlag = FALSE;		/*TransferData×´Ì¬ÇåÁã*/
+		st_Uds_SID_RD_Info.b_ReqDownloadFlag = FALSE;		/*RequestDownloadå‘½ä»¤å®Œæˆ*/
+		st_Uds_SID_TD_Info.b_TransferDataFlag = FALSE;		/*TransferDataçŠ¶æ€æ¸…é›¶*/
 		//Fls_Erase(ui32_ReqDownloadMemAddr, st_Uds_SID_RD_Info.ui16_PageSize);
-		if ((ui32_ReqDownloadMemAddr >= FLASH_APPENTRY_ADDRESS) && ((ui32_ReqDownloadMemAddr + ui32_ReqDownloadMemSize)  <= FLASH_LIMIT_ADDRESS))
+		if (FLASH_APP_RANGE_VALID(ui32_ReqDownloadMemAddr, ui32_ReqDownloadMemSize))
 		{
 			rst = Fls_Erase(ui32_ReqDownloadMemAddr, ui32_ReqDownloadMemSize);
 
 			if(rst == 1)
 			{
-				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_GPF;    /*Êı¾İÔ½½ç´íÎóÏìÓ¦*/
+				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_GPF;    /*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 			}
 			else
 			{
 				st_Uds_SID_TD_Info.b_FlashEraseFinishFlag  = TRUE;
 //				ui32_RoutineProgDataCrc  = 0xFFFFFFFF;
-				/*»ØÓ¦Êı¾İ*/
+				/*å›åº”æ•°æ®*/
 				ui16_pResLen[0U] = 1U;
-				ui8_pRes[0U] = 0; //Àı³ÌÆô¶¯OK
-				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+				ui8_pRes[0U] = 0; //ä¾‹ç¨‹å¯åŠ¨OK
+				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 			}
 		}
 		else
 		{
-			st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;    /*Êı¾İÔ½½ç´íÎóÏìÓ¦*/
+			st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;    /*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 		}
 
 	}
 
-	else	/*ÉÏÒ»×édownloadÎ´Íê³É£¬²»½ÓÊÜĞÂµÄdownload*/
+	else	/*ä¸Šä¸€ç»„downloadæœªå®Œæˆï¼Œä¸æ¥å—æ–°çš„download*/
 	{
-		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_UDNA;	/*²»½ÓÊÜupload»òdownloadÏìÓ¦*/
+		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_UDNA;	/*ä¸æ¥å—uploadæˆ–downloadå“åº”*/
 	}
 
 	b_Return = E_OK;
@@ -281,7 +281,7 @@ boolean UdsFunc_SID_RC_DID_FF01_Callback_CX
 	  addr += (uint32)ui8_pInd[2U] * 0x100U;
 	  addr += (uint32)ui8_pInd[3U];
 
-	  //È¡download³¤¶È
+	  //å–downloadé•¿åº¦
 	  size = (uint32)ui8_pInd[4U] * 0x100U * 0x100U * 0x100U;;
 	  size += (uint32)ui8_pInd[5U] * 0x100U * 0x100U;
 	  size += (uint32)ui8_pInd[6U] * 0x100U;
@@ -293,13 +293,13 @@ boolean UdsFunc_SID_RC_DID_FF01_Callback_CX
 		 ecc += Fls_Read(addr+i);
 	  }
 	  ecc = (uint16)(~ecc);
-	  /*»ØÓ¦Êı¾İ*/
+	  /*å›åº”æ•°æ®*/
 	  ui16_pResLen[0U] = 2U;
 
 	  ui8_pRes[0U] = (uint8)(ecc >> 8);
 	  ui8_pRes[1U] = (uint8)(ecc);
 
-	  st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;  /*ÕıÏìÓ¦*/
+	  st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;  /*æ­£å“åº”*/
 
 	  b_Return = E_OK;
 	  return  b_Return;
@@ -313,16 +313,16 @@ boolean UdsFunc_SID_RC_DID_FF00_Callback_QC
 	boolean rst;
 	//if(st_Uds_SID_TD_Info.b_FlashDrvValidFlag == TRUE)//TG7_TC9_SC1
 	//{
-	if(st_Uds_SID_RD_Info.b_ReqDownloadFlag == FALSE)	/*ÅĞ¶ÏÊÇ·ñÓĞdownloadÕıÔÚ´¦Àí*/
+	if(st_Uds_SID_RD_Info.b_ReqDownloadFlag == FALSE)	/*åˆ¤æ–­æ˜¯å¦æœ‰downloadæ­£åœ¨å¤„ç†*/
 	{
 
-		//È¡downloadµØÖ·
+		//å–downloadåœ°å€
 		ui32_ReqDownloadMemAddr = (uint32)ui8_pInd[1U] * 0x100U * 0x100U * 0x100U;
 		ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[2U] * 0x100U * 0x100U;
 		ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[3U] * 0x100U;
 		ui32_ReqDownloadMemAddr += (uint32)ui8_pInd[4U];
 
-		//È¡download³¤¶È
+		//å–downloadé•¿åº¦
 		ui32_ReqDownloadMemSize = (uint32)ui8_pInd[5U] * 0x100U * 0x100U * 0x100U;;
 		ui32_ReqDownloadMemSize += (uint32)ui8_pInd[6U] * 0x100U * 0x100U;
 		ui32_ReqDownloadMemSize += (uint32)ui8_pInd[7U] * 0x100U;
@@ -333,10 +333,11 @@ boolean UdsFunc_SID_RC_DID_FF00_Callback_QC
 
 		if(ui8_pInd[0U] == 0x44U)
 		{
-			st_Uds_SID_RD_Info.b_ReqDownloadFlag = FALSE;		/*RequestDownloadÃüÁîÍê³É*/
-			st_Uds_SID_TD_Info.b_TransferDataFlag = FALSE;		/*TransferData×´Ì¬ÇåÁã*/
+			st_Uds_SID_RD_Info.b_ReqDownloadFlag = FALSE;		/*RequestDownloadå‘½ä»¤å®Œæˆ*/
+			st_Uds_SID_TD_Info.b_TransferDataFlag = FALSE;		/*TransferDataçŠ¶æ€æ¸…é›¶*/
 			//Fls_Erase(ui32_ReqDownloadMemAddr, st_Uds_SID_RD_Info.ui16_PageSize);
-			if ((ui32_ReqDownloadMemAddr >= FLASH_APPENTRY_ADDRESS) && ((ui32_ReqDownloadMemAddr + ui32_ReqDownloadMemSize)  <= FLASH_LIMIT_ADDRESS))
+			if (FLASH_APP_RANGE_VALID(ui32_ReqDownloadMemAddr, ui32_ReqDownloadMemSize) &&
+                (ui32_ReqDownloadMemAddr >= FLASH_SIGNEDAPP_START_ADDRESS))
 			{
 				if((st_Uds_SID_TD_Info.b_FlashEraseFinishFlag == FALSE) &&
 				   (ui32_ReqDownloadMemAddr >= FLASH_SIGNEDAPP_START_ADDRESS))
@@ -356,7 +357,7 @@ boolean UdsFunc_SID_RC_DID_FF00_Callback_QC
                 Uds_AppSha256_Reset();
 				if(rst == 1)
 				{
-					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_GPF;    /*Êı¾İÔ½½ç´íÎóÏìÓ¦*/
+					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_GPF;    /*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 				}
 				else
 				{
@@ -364,31 +365,31 @@ boolean UdsFunc_SID_RC_DID_FF00_Callback_QC
 					st_Uds_SID_TD_Info.b_FlashEraseFinishFlag  = TRUE;
 					/* Legacy application CRC initialization retained for reference. */
 					//ui32_RoutineProgDataCrc  = 0xFFFFFFFF;
-					/*»ØÓ¦Êı¾İ*/
+					/*å›åº”æ•°æ®*/
 					ui16_pResLen[0U] = 1U;
-					ui8_pRes[0U] = 0; //Àı³ÌÆô¶¯OK
-					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+					ui8_pRes[0U] = 0; //ä¾‹ç¨‹å¯åŠ¨OK
+					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 				}
 			}
 			else
 			{
-				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;    /*Êı¾İÔ½½ç´íÎóÏìÓ¦*/
+				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;    /*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 			}
 		}
-		else	//Êı¾İÔ½½ç´íÎó
+		else	//æ•°æ®è¶Šç•Œé”™è¯¯
 		{
-			st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*Êı¾İÔ½½ç´íÎóÏìÓ¦*/
+			st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 		}
 	}
 
-	else	/*ÉÏÒ»×édownloadÎ´Íê³É£¬²»½ÓÊÜĞÂµÄdownload*/
+	else	/*ä¸Šä¸€ç»„downloadæœªå®Œæˆï¼Œä¸æ¥å—æ–°çš„download*/
 	{
-		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_UDNA;	/*²»½ÓÊÜupload»òdownloadÏìÓ¦*/
+		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_UDNA;	/*ä¸æ¥å—uploadæˆ–downloadå“åº”*/
 	}
 
 	//else
 	//{
-	//	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_CNC;	/*Ìõ¼ş²»ÕıÈ·£¬Î´ÏÂÔØFLASH DRIVER*/
+	//	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_CNC;	/*æ¡ä»¶ä¸æ­£ç¡®ï¼Œæœªä¸‹è½½FLASH DRIVER*/
 	//}
 	b_Return = E_OK;
 
@@ -410,10 +411,10 @@ boolean UdsFunc_SID_RC_DID_FF01_Callback_QC
 	  ui8_pRes[0U] = 0x01;
 	}
 
-    /*»ØÓ¦Êı¾İ*/
+    /*å›åº”æ•°æ®*/
 	ui16_pResLen[0U] = 1U;
 
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;  /*ÕıÏìÓ¦*/
+	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;  /*æ­£å“åº”*/
 	b_Return = E_OK;
 	return  b_Return;
 }

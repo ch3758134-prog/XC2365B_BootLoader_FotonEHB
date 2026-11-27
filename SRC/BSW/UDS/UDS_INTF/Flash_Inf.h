@@ -7,13 +7,28 @@
 #define	FLASH_AppValidFlag_ADDRESS	    0xC4DFFCU
 
 #define	FLASH_LIMIT_ADDRESS		        0xC4E000U//0xC4E000U C48000U
-#define	FLASH_APPENTRY_ADDRESS	        0xc04000U		//应用程序入口地址
-#define FLASH_USERSTART_ADDRESS         0xc04000U
+#define	FLASH_APPENTRY_ADDRESS	        0xc06000U		//脫娄脫脙鲁脤脨貌脠毛驴脷碌脴脰路
+#define FLASH_USERSTART_ADDRESS         0xc06000U
 /* Fixed RSA signature location (Manu APP check): the SHA-256 digest covers the Flash
    range FLASH_SIGNEDAPP_START_ADDRESS..FLASH_SIGNATURE_ADDRESS-1 (APP data plus its
    0xFF padding); the 256-byte RSA signature sits at FLASH_SIGNATURE_ADDRESS. */
 #define FLASH_SIGNEDAPP_START_ADDRESS   0xc10000U
 #define FLASH_SIGNATURE_ADDRESS        0xc4de80U
+
+/* 24 KiB Boot layout: the first APP span ends before the MCU configuration sector.
+   Range ends are exclusive. The APP execution entry remains 0xC10000. */
+#define FLASH_APP_LOW_END_ADDRESS      0xc0f000UL
+#define FLASH_APP_HIGH_START_ADDRESS   0xc10000UL
+#define FLASH_APP_RANGE_VALID(a,n) \
+    (((a) >= FLASH_USERSTART_ADDRESS) && ((a) < FLASH_LIMIT_ADDRESS) && \
+     ((n) > 0UL) && ((n) <= (FLASH_LIMIT_ADDRESS - (a))) && \
+     (((a) >= FLASH_APP_HIGH_START_ADDRESS) || \
+      (((a) < FLASH_APP_LOW_END_ADDRESS) && ((n) <= (FLASH_APP_LOW_END_ADDRESS - (a))))))
+/* Preserve the tested Manu signed image format; the low span is not signed.
+   The last 128-byte APP status page is written by Boot, not by Manu download. */
+#define FLASH_MANU_DOWNLOAD_RANGE_VALID(a,n) \
+    (FLASH_APP_RANGE_VALID((a),(n)) && ((a) >= FLASH_SIGNEDAPP_START_ADDRESS) && \
+     ((a) < FLASH_APPVALIDFLAG_ADDRESS) && ((n) <= (FLASH_APPVALIDFLAG_ADDRESS - (a))))
 
 #define	BSL_FLS_DRV_START				0xE00000U
 #define	BSL_FLS_DRV_END					0xE00200U

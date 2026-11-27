@@ -1,24 +1,24 @@
 
 #include "Uds_User_Include.h"
 
-Struct_Uds_SID_TD_Info	st_Uds_SID_TD_Info;	/*UDS SID_TDĞÅÏ¢*/
+Struct_Uds_SID_TD_Info	st_Uds_SID_TD_Info;	/*UDS SID_TDä¿¡æ¯*/
 
-uint8 ui8_NewBlockSequenceCounter;		/*ĞÂµÄtransfer dataĞòºÅ*/
-uint8 ui8_LastBlockSequenceCounter;		/*ÉÏÒ»¸ö´¦ÀíµÄtransfer dataĞòºÅ*/
+uint8 ui8_NewBlockSequenceCounter;		/*æ–°çš„transfer dataåºå·*/
+uint8 ui8_LastBlockSequenceCounter;		/*ä¸Šä¸€ä¸ªå¤„ç†çš„transfer dataåºå·*/
 
 uint8 pubData11[8];
-uint32 LastPageCrc32;                 /*CRC32½á¹û*/
+uint32 LastPageCrc32;                 /*CRC32ç»“æœ*/
 
 /*----------------------------------------------------------------------------------------------------*/
 /*
 Function:		boolean UdsDownloadFlsDrv(uint32 TargetAddress, const uint8 *SourceAddressPtr, uint32 Length)
-Description:	ÏÂÔØFlsÇı¶¯º¯Êı
-Input:			TargetAddress£¬*SourceAddressPtr£¬Length
+Description:	ä¸‹è½½Flsé©±åŠ¨å‡½æ•°
+Input:			TargetAddressï¼Œ*SourceAddressPtrï¼ŒLength
 Output:  		void
 Return:			boolean
 Time:
 Others:
-Physical Test£º
+Physical Testï¼š
 
 */
 boolean UdsDownloadFlsDrv(uint32 TargetAddress, uint8 *SourceAddressPtr, uint32 Length)
@@ -26,7 +26,7 @@ boolean UdsDownloadFlsDrv(uint32 TargetAddress, uint8 *SourceAddressPtr, uint32 
 	boolean b_Return;
 	uint16	ui16_Loop_1;
 
-	uint8* ui8_Memory_Point = (uint8*)(TargetAddress);	//Ö¸ÏòĞ´ÈëµÄÄ¿±êµØÖ·
+	uint8* ui8_Memory_Point = (uint8*)(TargetAddress);	//æŒ‡å‘å†™å…¥çš„ç›®æ ‡åœ°å€
 
 	for(ui16_Loop_1 = 0U; ui16_Loop_1 < Length; ui16_Loop_1++)
 	{
@@ -45,17 +45,17 @@ boolean UdsDownloadFlsDrv(uint32 TargetAddress, uint8 *SourceAddressPtr, uint32 
 Function:		void UdsFunc_SID_TD_Callback
 				(uint8 *ui8_pInd, uint16 ui16_IndLen, uint8 *ui8_pRes, uint16 *ui16_pResLen)
 
-Description: 	´Ëº¯ÊıÓÃÓÚSID_TD·şÎñ»Øµ÷
+Description: 	æ­¤å‡½æ•°ç”¨äºSID_TDæœåŠ¡å›è°ƒ
 
-Parameters: 	ui8_pInd(²»º¬SID)
-				ui16_IndLen(²»º¬SID)
-				ui8_pRes(²»º¬SID)
+Parameters: 	ui8_pInd(ä¸å«SID)
+				ui16_IndLen(ä¸å«SID)
+				ui8_pRes(ä¸å«SID)
 				ui16_pResLen
 
 Return:       	boolean
 
-Return Values:  E_OK		ÈÎÎñÍê³É
-				E_NOT_OK	ÈÎÎñÎ´Íê³É
+Return Values:  E_OK		ä»»åŠ¡å®Œæˆ
+				E_NOT_OK	ä»»åŠ¡æœªå®Œæˆ
 
 Remarks:
 
@@ -67,29 +67,31 @@ boolean UdsFunc_SID_TD_Callback
 	(uint8 *ui8_pInd, uint16 ui16_IndLen, uint8 *ui8_pRes, uint16 *ui16_pResLen)
 {
 	boolean	b_Return;
-	boolean b_Download_Return;			/*download·µ»Ø×´Ì¬*/
+	boolean b_Download_Return;			/*downloadè¿”å›çŠ¶æ€*/
 	uint16	ui16_Loop_1;
 	unsigned char far * ui8_Memory_Point;
 	//st_Uds_SID_RD_Info.ui16_PageSize = ui16_IndLen - 1;
 	if(ui16_IndLen == (st_Uds_SID_RD_Info.ui16_PageSize + 1U))
 	{
-		if(st_Uds_SID_RD_Info.b_ReqDownloadFlag == TRUE)	/*ÅĞ¶ÏÖ®Ç°ÊÇ·ñÊÕµ½0x34·şÎñ*/
+		if(st_Uds_SID_RD_Info.b_ReqDownloadFlag == TRUE)	/*åˆ¤æ–­ä¹‹å‰æ˜¯å¦æ”¶åˆ°0x34æœåŠ¡*/
 		{
 			if((ui8_pInd[0U] == ui8_NewBlockSequenceCounter) || (ui8_pInd[0U] == ui8_LastBlockSequenceCounter))
 			{
 				b_Download_Return = E_OK;
-				if(ui8_pInd[0U] == ui8_NewBlockSequenceCounter)	/*½ÓÊÜµ½ĞÂµÄBlock²ÅÖ´ĞĞĞ´£¬Èô»¹ÊÇÉÏÒ»´ÎBlock£¬Ö»»ØÓ¦Positive²»ÖØ¸´Ğ´*/
+				if(ui8_pInd[0U] == ui8_NewBlockSequenceCounter)	/*æ¥å—åˆ°æ–°çš„Blockæ‰æ‰§è¡Œå†™ï¼Œè‹¥è¿˜æ˜¯ä¸Šä¸€æ¬¡Blockï¼Œåªå›åº”Positiveä¸é‡å¤å†™*/
 				{
 					//if((ui32_ReqDownloadMemAddr >= BSL_FLS_DRV_START) && (ui32_ReqDownloadMemAddr <= BSL_FLS_DRV_END))
 					//{
-						/*ÏÂÔØFlsÇı¶¯*/
+						/*ä¸‹è½½Flsé©±åŠ¨*/
 					//	st_Uds_SID_TD_Info.b_FlashDrvDnldingFlag = TRUE;
 					//	b_Download_Return = UdsDownloadFlsDrv(ui32_ReqDownloadMemAddr,&ui8_pInd[1U],st_Uds_SID_RD_Info.ui16_PageSize);
 					//}
 					//else if ((ui32_ReqDownloadMemAddr >= FLASH_APPENTRY_ADDRESS) && (ui32_ReqDownloadMemAddr <= FLASH_LIMIT_ADDRESS))
-					if ((ui32_ReqDownloadMemAddr >= FLASH_APPENTRY_ADDRESS) && (ui32_ReqDownloadMemAddr <= FLASH_LIMIT_ADDRESS))
+					if ((Get_BootProtocolType() == BootProtocolCortex) ?
+                    FLASH_APP_RANGE_VALID(ui32_ReqDownloadMemAddr, st_Uds_SID_RD_Info.ui16_PageSize) :
+                    FLASH_MANU_DOWNLOAD_RANGE_VALID(ui32_ReqDownloadMemAddr, st_Uds_SID_RD_Info.ui16_PageSize))
 				    {
-				       /*ÏÂÔØAPP1L*/
+				       /*ä¸‹è½½APP1L*/
 						st_Uds_SID_TD_Info.b_AppCodeDnldingFlag = TRUE;
 						b_Download_Return = Fls_Write(ui32_ReqDownloadMemAddr,(uint8*)&ui8_pInd[1U],st_Uds_SID_RD_Info.ui16_PageSize);
 					}
@@ -99,11 +101,11 @@ boolean UdsFunc_SID_TD_Callback
 						//CAN_vTxTest();
 					}
 
-					/*ÅĞ¶ÏÊı¾İÊÇ·ñ±»ÕıÈ·Ğ´½øFLASH*/
+					/*åˆ¤æ–­æ•°æ®æ˜¯å¦è¢«æ­£ç¡®å†™è¿›FLASH*/
 					ui8_Memory_Point = (unsigned char far *)(ui32_ReqDownloadMemAddr);
 					for(ui16_Loop_1 = 0U; ui16_Loop_1 < st_Uds_SID_RD_Info.ui16_PageSize; ui16_Loop_1++)
 					{
-						if((*ui8_Memory_Point) != ui8_pInd[ui16_Loop_1 + 1U])// Ğ´ÈëÊı¾İĞ£Ñé
+						if((*ui8_Memory_Point) != ui8_pInd[ui16_Loop_1 + 1U])// å†™å…¥æ•°æ®æ ¡éªŒ
 						{
 							b_Download_Return = E_NOT_OK;
 							break;
@@ -113,7 +115,7 @@ boolean UdsFunc_SID_TD_Callback
 
 					if(b_Download_Return == E_OK)
 					{
-						if(Get_BootProtocolType() == BootProtocolCortex) //COTEXRµÄÕï¶ÏĞ­Òé
+						if(Get_BootProtocolType() == BootProtocolCortex) //COTEXRçš„è¯Šæ–­åè®®
 						{
 							;
 						}
@@ -145,40 +147,40 @@ boolean UdsFunc_SID_TD_Callback
 						else
 						{
 							ui32_ReqDownloadMemSize = 0U;
-							st_Uds_SID_RD_Info.b_ReqDownloadFlag = FALSE;	/*downloadÈ«²¿Íê³Éºó£¬Çårequestdownload±êÖ¾*/
-							st_Uds_SID_TD_Info.b_ApplRefreashedFlag = TRUE;	/*Appl¸üĞÂÁË*/
-							st_Uds_SID_TD_Info.b_TransferDataFlag = TRUE;	/*TransferDataÃüÁîÍê³É*/
+							st_Uds_SID_RD_Info.b_ReqDownloadFlag = FALSE;	/*downloadå…¨éƒ¨å®Œæˆåï¼Œæ¸…requestdownloadæ ‡å¿—*/
+							st_Uds_SID_TD_Info.b_ApplRefreashedFlag = TRUE;	/*Applæ›´æ–°äº†*/
+							st_Uds_SID_TD_Info.b_TransferDataFlag = TRUE;	/*TransferDataå‘½ä»¤å®Œæˆ*/
 						}
 					}
 				}
 
 				if(b_Download_Return == E_OK)
 				{
-					/*»ØÓ¦Êı¾İ*/
+					/*å›åº”æ•°æ®*/
 					ui16_pResLen[0U] = 1U;
 					ui8_pRes[0U] = ui8_LastBlockSequenceCounter;
-					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 				}
 				else
 				{
                     /* A failed write/readback must not leave a reusable digest. */
                     Uds_AppSha256_Reset();
-					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_GPF;	/*±à³Ì´íÎóÏìÓ¦*/
+					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_GPF;	/*ç¼–ç¨‹é”™è¯¯å“åº”*/
 				}
 			}
 			else
 			{
-				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_WBSC;	/*BlockĞòºÅ´íÎóÏìÓ¦*/
+				st_Uds_Response.ui8_ResCode = UDS_RES_CODE_WBSC;	/*Blockåºå·é”™è¯¯å“åº”*/
 			}
 		}
 		else
 		{
-			st_Uds_Response.ui8_ResCode = UDS_RES_CODE_RSE;	/*ÇëÇóË³Ğò´íÎóÏìÓ¦*/
+			st_Uds_Response.ui8_ResCode = UDS_RES_CODE_RSE;	/*è¯·æ±‚é¡ºåºé”™è¯¯å“åº”*/
 		}
 	}
 	else
 	{
-		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_IMLOIF;	/*Êı¾İ³¤¶È´íÎóÏìÓ¦*/
+		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_IMLOIF;	/*æ•°æ®é•¿åº¦é”™è¯¯å“åº”*/
 	}
 
 	b_Return = E_OK;
