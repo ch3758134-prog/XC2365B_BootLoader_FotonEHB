@@ -5,7 +5,7 @@ typedef	struct
 	boolean b_FlashDrvValidFlag;
 	boolean b_FlashEraseFinishFlag;
 	boolean b_AppCodeDnldingFlag ;
-	boolean b_AppCodeVerifyOkFlag ;
+	boolean b_AppCodeCrcOkFlag ;
 	boolean	b_TransferDataFlag;		/*传输数据标志*/
 	boolean	b_ApplRefreashedFlag;	/*Appl更新标志*/
 }Struct_Uds_SID_TD_Info;			/*UDS SID_TD信息*/

@@ -9,11 +9,6 @@
 #define	FLASH_LIMIT_ADDRESS		        0xC4E000U//0xC4E000U C48000U
 #define	FLASH_APPENTRY_ADDRESS	        0xc04000U		//应用程序入口地址
 #define FLASH_USERSTART_ADDRESS         0xc04000U
-/* Fixed RSA signature location (Manu APP check): the SHA-256 digest covers the Flash
-   range FLASH_SIGNEDAPP_START_ADDRESS..FLASH_SIGNATURE_ADDRESS-1 (APP data plus its
-   0xFF padding); the 256-byte RSA signature sits at FLASH_SIGNATURE_ADDRESS. */
-#define FLASH_SIGNEDAPP_START_ADDRESS   0xc10000U
-#define FLASH_SIGNATURE_ADDRESS        0xc4de80U
 
 #define	BSL_FLS_DRV_START				0xE00000U
 #define	BSL_FLS_DRV_END					0xE00200U

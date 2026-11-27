@@ -93,7 +93,7 @@ derivative xc2365b
 		mau	= 8;
 		type	= rom;
 		size	= 256k;
-		map C0 ( dest=bus:xc16x:address, src_offset = 0x000000, dest_offset = 0xC00000, size = 60k );
+		map C0 ( dest=bus:xc16x:address, src_offset = 0x000000, dest_offset = 0xC00000, size = 16k );
 		//map C1 ( dest=bus:xc16x:address, src_offset = 0x010000, dest_offset = 0xC10000, size = 192k );
 	}
 	
@@ -123,7 +123,15 @@ derivative xc2365b
 //		map C0 ( dest=bus:xc16x:address, src_offset = 0x000000, dest_offset = 0xA000, size = 0x138 );
 //	}
 	
-	// Crypto code is linked into Bootloader Flash0; leave Flash1 outside the Bootloader image.
+	//memory Flash1
+	//{
+	//	mau	= 8;
+	//	type	= rom;
+	//	size	= 64k;
+	//	//map C4 ( dest=bus:xc16x:address, dest_offset = 0xC40000, size = 64k );
+	//	map C4 ( dest=bus:xc16x:address, dest_offset = 0xC40000, size = 60k );
+	//	map C4 ( dest=bus:xc16x:address, dest_offset = 0xC4F000, size = 4k ,reserved);
+	//}
 
 #endif
 	memory DPRAM

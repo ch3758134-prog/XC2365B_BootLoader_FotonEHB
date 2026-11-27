@@ -249,7 +249,7 @@ void UdsFunc_Init(void)
 	st_Uds_SID_TD_Info.b_FlashDrvValidFlag = FALSE;
 	st_Uds_SID_TD_Info.b_FlashDrvDnldingFlag = FALSE;
 	st_Uds_SID_TD_Info.b_AppCodeDnldingFlag  = FALSE;
-	st_Uds_SID_TD_Info.b_AppCodeVerifyOkFlag = FALSE;
+	st_Uds_SID_TD_Info.b_AppCodeCrcOkFlag = FALSE;
 	st_Uds_SID_TD_Info.b_FlashEraseFinishFlag  = FALSE;
 
 	//ÎªDID»º´æ¸³Öµ

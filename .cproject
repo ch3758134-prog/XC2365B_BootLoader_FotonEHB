@@ -118,12 +118,12 @@
 			</storageModule>
 			<storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings"/>
 			<storageModule moduleId="com.tasking.toolInfo">
-				<toolInfo>TASKING program builder v3.1r2 Build 071</toolInfo>
 				<toolInfo>TASKING VX-toolset for C166: Eclipse plugin v1.41.0.0</toolInfo>
-				<toolInfo>TASKING VX-toolset for C166: control program v3.1r2 Build 132</toolInfo>
 				<toolInfo>TASKING VX-toolset for C166: Linker Locator v3.1r2 Build 160</toolInfo>
-				<toolInfo>TASKING VX-toolset for C166: Assembler v3.1r2 Build 314</toolInfo>
+				<toolInfo>TASKING program builder v3.1r2 Build 071</toolInfo>
 				<toolInfo>TASKING VX-toolset for C166: C compiler v3.1r2 Build 719</toolInfo>
+				<toolInfo>TASKING VX-toolset for C166: Assembler v3.1r2 Build 314</toolInfo>
+				<toolInfo>TASKING VX-toolset for C166: control program v3.1r2 Build 132</toolInfo>
 			</storageModule>
 		</cconfiguration>
 	</storageModule>

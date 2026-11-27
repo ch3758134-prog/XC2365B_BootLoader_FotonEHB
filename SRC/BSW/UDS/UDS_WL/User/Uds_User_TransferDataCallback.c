@@ -70,6 +70,7 @@ boolean UdsFunc_SID_TD_Callback
 	boolean b_Download_Return;			/*download返回状态*/
 	uint16	ui16_Loop_1;
 	unsigned char far * ui8_Memory_Point;
+	uint32  totalBytes = 0;
 	//st_Uds_SID_RD_Info.ui16_PageSize = ui16_IndLen - 1;
 	if(ui16_IndLen == (st_Uds_SID_RD_Info.ui16_PageSize + 1U))
 	{
@@ -119,21 +120,15 @@ boolean UdsFunc_SID_TD_Callback
 						}
 						else
 						{
-							/* Legacy APP CRC accumulation (replaced by the SHA-256 + RSA-2048 check in
-							   F001), kept at its former location (totalBytes was removed with it):
+							// 计算总的字节数
 							totalBytes += st_Uds_SID_RD_Info.ui16_PageSize;
 							if(ui32_ReqDownloadMemSize <= st_Uds_SID_RD_Info.ui16_PageSize)
 							{
 								totalBytes -= 8;
 							}
 							ui32_RoutineProgDataCrc = calculate_Crc32(ui32_RoutineProgDataCrc,&ui8_pInd[1U],totalBytes);
-							*/
-                            /* Only after a new page is written and verified. The
-                               helper excludes the fixed 256-byte RSA signature. */
-                            Uds_AppSha256_PageWritten(ui32_ReqDownloadMemAddr,
-                                                       &ui8_pInd[1U],
-                                                       st_Uds_SID_RD_Info.ui16_PageSize);
 						}
+
 						ui8_LastBlockSequenceCounter = ui8_NewBlockSequenceCounter;
 						ui8_NewBlockSequenceCounter += 1U;
 						ui8_NewBlockSequenceCounter = ui8_NewBlockSequenceCounter % 256;
@@ -161,8 +156,6 @@ boolean UdsFunc_SID_TD_Callback
 				}
 				else
 				{
-                    /* A failed write/readback must not leave a reusable digest. */
-                    Uds_AppSha256_Reset();
 					st_Uds_Response.ui8_ResCode = UDS_RES_CODE_GPF;	/*编程错误响应*/
 				}
 			}

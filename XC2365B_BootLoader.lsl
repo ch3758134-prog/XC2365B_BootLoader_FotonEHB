@@ -29,8 +29,6 @@ section_setup ::code
 	}
 }
 
-// SHA-256 and RSA-2048 functions now use the regular Bootloader code allocation.
-
 // Define the system stack
 section_layout ::shuge (direction = high_to_low)
 {

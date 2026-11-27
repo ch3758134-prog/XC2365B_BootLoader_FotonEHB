@@ -150,7 +150,7 @@ void MAIN_vChangeFreq(void);
 #define  _CAN_500K_           	1
 #define  _CAN_250K_           	2
 
-#define _CAN_Baud_Select        _CAN_250K_
+#define _CAN_Baud_Select        _CAN_500K_
 //#define _Can_Baud_Self   		1
 
 

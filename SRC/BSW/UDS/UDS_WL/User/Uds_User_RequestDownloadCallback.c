@@ -54,21 +54,8 @@ boolean UdsFunc_SID_RD_Callback
 				st_Uds_SID_RD_Info.ui16_PageSize  = PAGE_SIZE;
 
 				if((ui8_pInd[0U] == 0x00U) && (ui8_pInd[1U] == 0x44U)
-												&& (st_Uds_SID_RD_Info.ui16_PageSize != INVALID_PAGE_SIZE))
+						&& (st_Uds_SID_RD_Info.ui16_PageSize != INVALID_PAGE_SIZE))
 				{
-					/* Manu: a new App download invalidates the previous verification result
-					   (the download-in-progress state stays managed by 0x36/F001 as before) */
-					if(Get_BootProtocolType() != BootProtocolCortex)
-					{
-						st_Uds_SID_TD_Info.b_AppCodeVerifyOkFlag = FALSE;
-                        /* A complete signed image enables streaming SHA. For
-                           other shapes, F001 retains its full-Flash check. */
-                        Uds_AppSha256_Begin(ui32_ReqDownloadMemAddr, ui32_ReqDownloadMemSize);
-					}
-                    else
-                    {
-                        Uds_AppSha256_Reset();
-                    }
 					st_Uds_SID_RD_Info.b_ReqDownloadFlag = TRUE;		/*RequestDownload命令完成*/
 					st_Uds_SID_TD_Info.b_TransferDataFlag = FALSE;		/*TransferData状态清零*/
 					ui8_NewBlockSequenceCounter = 0x01U;				/*接收到requestdownload命令，初始化为0x01*/
