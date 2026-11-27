@@ -1,0 +1,32 @@
+
+/***************************************************************************************/
+/*UDS 复位定义*/
+
+typedef	struct
+{
+	boolean	b_HardResetFlag;		/*硬件复位标志*/
+	uint8   u8_HardResetCnt;
+}Struct_Uds_SID_ER_Info;			/*UDS SID_ER信息*/
+extern	Struct_Uds_SID_ER_Info	st_Uds_SID_ER_Info;	/*UDS SID_ER信息*/
+
+/*************************************************************************/
+/*
+Function:		void UdsFunc_SID_ER_SUBID_HR_Callback
+				(uint8 *ui8_pRes, uint16 *ui16_pResLen)
+
+Description: 	此函数用于SID_ER_SUBID_HR服务回调
+
+Parameters: 	ui8_pRes
+				ui16_pResLen
+
+Return:       	boolean
+
+Return Values:  E_OK		任务完成
+				E_NOT_OK	任务未完成
+
+Remarks:
+
+Example:
+*/
+extern	boolean UdsFunc_SID_ER_SUBID_HR_Callback
+		(uint8 *ui8_pRes, uint16 *ui16_pResLen);

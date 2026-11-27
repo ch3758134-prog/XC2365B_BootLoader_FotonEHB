@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?fileVersion 4.0.0?><cproject storage_type_id="org.eclipse.cdt.core.XmlProjectDescriptionStorage">
+	<storageModule moduleId="org.eclipse.cdt.core.settings">
+		<cconfiguration id="com.tasking.config.c166.abs.debug.580105758">
+			<storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.tasking.config.c166.abs.debug.580105758" moduleId="org.eclipse.cdt.core.settings" name="Debug">
+				<externalSettings/>
+				<extensions>
+					<extension id="com.tasking.managedbuilder.TASKING_ELF" point="org.eclipse.cdt.core.BinaryParser"/>
+					<extension id="com.tasking.managedbuilder.TskRegexErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+				</extensions>
+			</storageModule>
+			<storageModule moduleId="cdtBuildSystem" version="4.0.0">
+				<configuration artifactExtension="elf" artifactName="XC2365B_BootLoader" buildArtefactType="com.tasking.c166.buildArtefactType.elf" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=com.tasking.c166.buildArtefactType.elf" cleanCommand="&quot;${PRODDIR}/bin/rm&quot; -rf" description="" id="com.tasking.config.c166.abs.debug.580105758" name="Debug" parent="com.tasking.config.c166.abs.debug">
+					<folderInfo id="com.tasking.config.c166.abs.debug.580105758." name="/" resourcePath="">
+						<toolChain id="com.tasking.c166.abs.debug.601967389" name="TASKING VX-toolset for C166" superClass="com.tasking.c166.abs.debug">
+							<option id="com.tasking.c166.prodDir.1568537011" name="Product directory:" superClass="com.tasking.c166.prodDir" value="${eclipse_home}/.." valueType="string"/>
+							<option id="com.tasking.c166.cpu.1149731780" name="Processor:" superClass="com.tasking.c166.cpu" value="xc2365b_40f" valueType="string"/>
+							<option id="com.tasking.c166.pluginVersion.1749882887" name="Plugin version" superClass="com.tasking.c166.pluginVersion" value="1.91.1.1" valueType="string"/>
+							<targetPlatform archList="all" binaryParser="com.tasking.managedbuilder.TASKING_ELF" id="com.tasking.c166.platform.abs.debug.1929051647" name="Debug" osList="" superClass="com.tasking.c166.platform.abs.debug"/>
+							<builder buildPath="${workspace_loc:/XC2365B_BootLoader/Debug}" id="com.tasking.c166.builder.abs.debug.1845248818" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="TASKING C166 Makefile generator" parallelBuildOn="true" parallelizationNumber="-1" superClass="com.tasking.c166.builder.abs.debug"/>
+							<tool id="com.tasking.c166.cc.abs.debug.1118408804" name="C/C++ Compiler" superClass="com.tasking.c166.cc.abs.debug">
+								<option id="com.tasking.c166.cc.pr36858.517338159" name="workaround for PR36858" superClass="com.tasking.c166.cc.pr36858" value="true" valueType="string"/>
+								<option id="com.tasking.c166.cc.includePaths.1709862921" name="Include paths" superClass="com.tasking.c166.cc.includePaths" valueType="includePath">
+									<listOptionValue builtIn="false" value="../SRC/MAL"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/ComplexDrv"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/Flash"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/UDS/UDS_INTF"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/UDS/UDS_WL/Dcm"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/UDS/UDS_WL/Tp"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/UDS/UDS_WL/User"/>
+								</option>
+								<option id="com.tasking.c166.cc.noTaskingSfr.361067528" name="Automatic inclusion of '.sfr' file" superClass="com.tasking.c166.cc.noTaskingSfr" value="false" valueType="boolean"/>
+								<inputType id="com.tasking.c166.cppInputType.2109731407" name="C++" superClass="com.tasking.c166.cppInputType"/>
+								<inputType id="com.tasking.c166.cpp.cInputType.1941951752" name="C" superClass="com.tasking.c166.cpp.cInputType"/>
+								<inputType id="com.tasking.c166.cc.msInputType.383321832" name="MS" superClass="com.tasking.c166.cc.msInputType"/>
+							</tool>
+							<tool id="com.tasking.c166.as.abs.debug.780110710" name="Assembler" superClass="com.tasking.c166.as.abs.debug">
+								<inputType id="com.tasking.c166.asmInputType.1505340707" name="ASM" superClass="com.tasking.c166.asmInputType"/>
+							</tool>
+							<tool id="com.tasking.c166.lk.abs.debug.940616564" name="Linker" superClass="com.tasking.c166.lk.abs.debug">
+								<option id="com.tasking.c166.lk.outputFormat.ihex.1042647880" name="Generate Intel Hex format file" superClass="com.tasking.c166.lk.outputFormat.ihex" value="true" valueType="boolean"/>
+								<inputType id="com.tasking.c166.lkObjInputType.1139762376" name="OBJ" superClass="com.tasking.c166.lkObjInputType"/>
+								<inputType id="com.tasking.c166.lkLibInputType.1387391088" name="LIB" superClass="com.tasking.c166.lkLibInputType"/>
+							</tool>
+						</toolChain>
+					</folderInfo>
+				</configuration>
+			</storageModule>
+			<storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+			<storageModule moduleId="org.eclipse.cdt.core.language.mapping">
+				<project-mappings>
+					<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cHeader" language="com.tasking.c166.clanguage"/>
+					<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cSource" language="com.tasking.c166.clanguage"/>
+					<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cxxHeader" language="com.tasking.c166.cpplanguage"/>
+					<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cxxSource" language="com.tasking.c166.cpplanguage"/>
+				</project-mappings>
+			</storageModule>
+			<storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings"/>
+			<storageModule moduleId="com.tasking.toolInfo">
+				<toolInfo>TASKING program builder v3.0r3 Build 049</toolInfo>
+				<toolInfo>TASKING VX-toolset for C166: Eclipse plugin v1.24.0.0</toolInfo>
+			</storageModule>
+		</cconfiguration>
+		<cconfiguration id="com.tasking.config.c166.abs.release.999512070">
+			<storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.tasking.config.c166.abs.release.999512070" moduleId="org.eclipse.cdt.core.settings" name="Release">
+				<externalSettings/>
+				<extensions>
+					<extension id="com.tasking.managedbuilder.TASKING_ELF" point="org.eclipse.cdt.core.BinaryParser"/>
+					<extension id="com.tasking.managedbuilder.TskRegexErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+				</extensions>
+			</storageModule>
+			<storageModule moduleId="cdtBuildSystem" version="4.0.0">
+				<configuration artifactExtension="elf" artifactName="XC2365B_BootLoader" buildArtefactType="com.tasking.c166.buildArtefactType.elf" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=com.tasking.c166.buildArtefactType.elf" cleanCommand="&quot;${PRODDIR}/bin/rm&quot; -rf" description="" id="com.tasking.config.c166.abs.release.999512070" name="Release" parent="com.tasking.config.c166.abs.release">
+					<folderInfo id="com.tasking.config.c166.abs.release.999512070." name="/" resourcePath="">
+						<toolChain id="com.tasking.c166.abs.release.1736062832" name="TASKING VX-toolset for C166" superClass="com.tasking.c166.abs.release">
+							<option id="com.tasking.c166.prodDir.1525272494" name="Product directory:" superClass="com.tasking.c166.prodDir" value="${eclipse_home}/.." valueType="string"/>
+							<option id="com.tasking.c166.cpu.1606956737" name="Processor:" superClass="com.tasking.c166.cpu" value="xc2365b_40f" valueType="string"/>
+							<option id="com.tasking.c166.pluginVersion.1832949105" name="Plugin version" superClass="com.tasking.c166.pluginVersion" value="1.91.1.1" valueType="string"/>
+							<targetPlatform archList="all" binaryParser="com.tasking.managedbuilder.TASKING_ELF" id="com.tasking.c166.platform.abs.release.853542060" name="Release" osList="" superClass="com.tasking.c166.platform.abs.release"/>
+							<builder buildPath="${workspace_loc:/XC2365B_BootLoader/Release}" id="com.tasking.c166.builder.abs.debug.146192540" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="TASKING C166 Makefile generator" parallelBuildOn="true" parallelizationNumber="-1" superClass="com.tasking.c166.builder.abs.debug"/>
+							<tool id="com.tasking.c166.cc.abs.release.866001049" name="C/C++ Compiler" superClass="com.tasking.c166.cc.abs.release">
+								<option id="com.tasking.c166.cc.pr36858.1332610126" name="workaround for PR36858" superClass="com.tasking.c166.cc.pr36858" value="true" valueType="string"/>
+								<option id="com.tasking.c166.cc.includePaths.52450127" name="Include paths" superClass="com.tasking.c166.cc.includePaths" valueType="includePath">
+									<listOptionValue builtIn="false" value="../SRC/BSW/UDS/UDS_WL/User"/>
+									<listOptionValue builtIn="false" value="../SRC/MAL"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/ComplexDrv"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/Flash"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/UDS/UDS_INTF"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/UDS/UDS_WL/Dcm"/>
+									<listOptionValue builtIn="false" value="../SRC/BSW/UDS/UDS_WL/Tp"/>
+								</option>
+								<option id="com.tasking.c166.cc.noTaskingSfr.1894925561" name="Automatic inclusion of '.sfr' file" superClass="com.tasking.c166.cc.noTaskingSfr" value="false" valueType="boolean"/>
+								<option id="com.tasking.c166.cc.optimize.1009737274" name="Optimization level:" superClass="com.tasking.c166.cc.optimize" value="com.tasking.c166.cc.optimize.2" valueType="enumerated"/>
+								<inputType id="com.tasking.c166.cppInputType.905162610" name="C++" superClass="com.tasking.c166.cppInputType"/>
+								<inputType id="com.tasking.c166.cpp.cInputType.1413687364" name="C" superClass="com.tasking.c166.cpp.cInputType"/>
+								<inputType id="com.tasking.c166.cc.msInputType.1128315688" name="MS" superClass="com.tasking.c166.cc.msInputType"/>
+							</tool>
+							<tool id="com.tasking.c166.as.abs.release.1108169892" name="Assembler" superClass="com.tasking.c166.as.abs.release">
+								<inputType id="com.tasking.c166.asmInputType.796652347" name="ASM" superClass="com.tasking.c166.asmInputType"/>
+							</tool>
+							<tool id="com.tasking.c166.lk.abs.release.1768182242" name="Linker" superClass="com.tasking.c166.lk.abs.release">
+								<option id="com.tasking.c166.lk.outputFormat.ihex.586383717" name="Generate Intel Hex format file" superClass="com.tasking.c166.lk.outputFormat.ihex" value="true" valueType="boolean"/>
+								<inputType id="com.tasking.c166.lkObjInputType.751736846" name="OBJ" superClass="com.tasking.c166.lkObjInputType"/>
+								<inputType id="com.tasking.c166.lkLibInputType.1536183454" name="LIB" superClass="com.tasking.c166.lkLibInputType"/>
+							</tool>
+						</toolChain>
+					</folderInfo>
+				</configuration>
+			</storageModule>
+			<storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+			<storageModule moduleId="org.eclipse.cdt.core.language.mapping">
+				<project-mappings>
+					<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cHeader" language="com.tasking.c166.clanguage"/>
+					<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cSource" language="com.tasking.c166.clanguage"/>
+					<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cxxHeader" language="com.tasking.c166.cpplanguage"/>
+					<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cxxSource" language="com.tasking.c166.cpplanguage"/>
+				</project-mappings>
+			</storageModule>
+			<storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings"/>
+			<storageModule moduleId="com.tasking.toolInfo">
+				<toolInfo>TASKING program builder v3.1r2 Build 071</toolInfo>
+				<toolInfo>TASKING VX-toolset for C166: Eclipse plugin v1.41.0.0</toolInfo>
+				<toolInfo>TASKING VX-toolset for C166: control program v3.1r2 Build 132</toolInfo>
+				<toolInfo>TASKING VX-toolset for C166: Linker Locator v3.1r2 Build 160</toolInfo>
+				<toolInfo>TASKING VX-toolset for C166: Assembler v3.1r2 Build 314</toolInfo>
+				<toolInfo>TASKING VX-toolset for C166: C compiler v3.1r2 Build 719</toolInfo>
+			</storageModule>
+		</cconfiguration>
+	</storageModule>
+	<storageModule moduleId="cdtBuildSystem" version="4.0.0">
+		<project id="XC2365B_BootLoader.com.tasking.c166.target.abs.63000194" name="TASKING C166 Application" projectType="com.tasking.c166.target.abs"/>
+	</storageModule>
+	<storageModule moduleId="org.eclipse.cdt.core.language.mapping">
+		<project-mappings>
+			<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cHeader" language="com.tasking.c166.clanguage"/>
+			<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cSource" language="com.tasking.c166.clanguage"/>
+			<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cxxHeader" language="com.tasking.c166.cpplanguage"/>
+			<content-type-mapping configuration="" content-type="org.eclipse.cdt.core.cxxSource" language="com.tasking.c166.cpplanguage"/>
+		</project-mappings>
+	</storageModule>
+	<storageModule moduleId="scannerConfiguration">
+		<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
+		<profile id="com.tasking.c166.TskC166ScannerInfo">
+			<buildOutputProvider>
+				<openAction enabled="false" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="specsFile">
+				<runAction arguments="" command="cc166" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+			<buildOutputProvider>
+				<openAction enabled="true" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="specsFile">
+				<runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<profile id="org.eclipse.cdt.make.core.GCCStandardMakePerFileProfile">
+			<buildOutputProvider>
+				<openAction enabled="true" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="makefileGenerator">
+				<runAction arguments="-E -P -v -dD" command="" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+			<buildOutputProvider>
+				<openAction enabled="true" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="specsFile">
+				<runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+			<buildOutputProvider>
+				<openAction enabled="true" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="specsFile">
+				<runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+			<buildOutputProvider>
+				<openAction enabled="true" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="specsFile">
+				<runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfile">
+			<buildOutputProvider>
+				<openAction enabled="true" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="specsFile">
+				<runAction arguments="-c 'gcc -E -P -v -dD &quot;${plugin_state_location}/${specs_file}&quot;'" command="sh" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfileCPP">
+			<buildOutputProvider>
+				<openAction enabled="true" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="specsFile">
+				<runAction arguments="-c 'g++ -E -P -v -dD &quot;${plugin_state_location}/specs.cpp&quot;'" command="sh" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfileC">
+			<buildOutputProvider>
+				<openAction enabled="true" filePath=""/>
+				<parser enabled="true"/>
+			</buildOutputProvider>
+			<scannerInfoProvider id="specsFile">
+				<runAction arguments="-c 'gcc -E -P -v -dD &quot;${plugin_state_location}/specs.c&quot;'" command="sh" useDefault="true"/>
+				<parser enabled="true"/>
+			</scannerInfoProvider>
+		</profile>
+		<scannerConfigBuildInfo instanceId="com.tasking.config.c166.abs.debug.580105758;com.tasking.config.c166.abs.debug.580105758.">
+			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="com.tasking.c166.TskC166ScannerInfo"/>
+			<profile id="com.tasking.c166.TskC166ScannerInfo">
+				<buildOutputProvider>
+					<openAction enabled="false" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="" command="cc166" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.make.core.GCCStandardMakePerFileProfile">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="makefileGenerator">
+					<runAction arguments="-E -P -v -dD" command="" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfile">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-c 'gcc -E -P -v -dD &quot;${plugin_state_location}/${specs_file}&quot;'" command="sh" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfileCPP">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-c 'g++ -E -P -v -dD &quot;${plugin_state_location}/specs.cpp&quot;'" command="sh" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfileC">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-c 'gcc -E -P -v -dD &quot;${plugin_state_location}/specs.c&quot;'" command="sh" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+		</scannerConfigBuildInfo>
+		<scannerConfigBuildInfo instanceId="com.tasking.config.c166.abs.release.999512070;com.tasking.config.c166.abs.release.999512070.">
+			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="com.tasking.c166.TskC166ScannerInfo"/>
+			<profile id="com.tasking.c166.TskC166ScannerInfo">
+				<buildOutputProvider>
+					<openAction enabled="false" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="" command="cc166" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.make.core.GCCStandardMakePerFileProfile">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="makefileGenerator">
+					<runAction arguments="-E -P -v -dD" command="" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}" command="gcc" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileCPP">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.cpp" command="g++" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfileC">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-E -P -v -dD ${plugin_state_location}/specs.c" command="gcc" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfile">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-c 'gcc -E -P -v -dD &quot;${plugin_state_location}/${specs_file}&quot;'" command="sh" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfileCPP">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-c 'g++ -E -P -v -dD &quot;${plugin_state_location}/specs.cpp&quot;'" command="sh" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+			<profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfileC">
+				<buildOutputProvider>
+					<openAction enabled="true" filePath=""/>
+					<parser enabled="true"/>
+				</buildOutputProvider>
+				<scannerInfoProvider id="specsFile">
+					<runAction arguments="-c 'gcc -E -P -v -dD &quot;${plugin_state_location}/specs.c&quot;'" command="sh" useDefault="true"/>
+					<parser enabled="true"/>
+				</scannerInfoProvider>
+			</profile>
+		</scannerConfigBuildInfo>
+	</storageModule>
+</cproject>
