@@ -1,26 +1,26 @@
 
 /***************************************************************************************/
-/*DID¸öÊı¶¨Òå*/
-#define	UDS_SID_RDBI_DID_NUMBER		6U	/*DIDÊıÄ¿*/
+/*DIDä¸ªæ•°å®šä¹‰*/
+#define	UDS_SID_RDBI_DID_NUMBER		9U	/*DIDæ•°ç›®*/
 
 typedef	struct
 {
-	uint16	ui16_DID;						/*DIDºÅ*/
-	boolean	(*pFunc)(uint8*, uint16*);		/*º¯ÊıÖ¸Õë*/
-}Struct_Uds_SID_RDBI;						/*SID RDBI·şÎñ*/
+	uint16	ui16_DID;						/*DIDå·*/
+	boolean	(*pFunc)(uint8*, uint16*);		/*å‡½æ•°æŒ‡é’ˆ*/
+}Struct_Uds_SID_RDBI;						/*SID RDBIæœåŠ¡*/
 
 /*************************************************************************/
 /*
 Function:		void UdsFunc_SID_RDBI_Analysis(uint8 *ui8_pInd, uint16 ui16_IndLen)
 
-Description: 	´Ëº¯ÊıÓÃÓÚ½âÎöSID_RDBI·şÎñ
+Description: 	æ­¤å‡½æ•°ç”¨äºè§£æSID_RDBIæœåŠ¡
 
-Parameters: 	ui8_pInd(²»º¬SID)
-				ui16_IndLen(²»º¬SID)
+Parameters: 	ui8_pInd(ä¸å«SID)
+				ui16_IndLen(ä¸å«SID)
 
 Return:       	void
 
-Return Values:  ÎŞ
+Return Values:  æ— 
 
 Remarks:
 
@@ -33,16 +33,16 @@ extern	void UdsFunc_SID_RDBI_Analysis(uint8 *ui8_pInd, uint16 ui16_IndLen);
 Function:		boolean UdsFunc_SID_RDBI_Appl_Deal
 				(uint8 *ui8_pInd, uint8 *ui8_pRes, uint16 *ui16_pResLen)
 
-Description: 	´Ëº¯ÊıÓÃÓÚ´¦ÀíSID_RDBIÓ¦ÓÃ²ãÈÎÎñ
+Description: 	æ­¤å‡½æ•°ç”¨äºå¤„ç†SID_RDBIåº”ç”¨å±‚ä»»åŠ¡
 
-Parameters: 	ui8_pInd(²»º¬SID)
-				ui8_pRes(²»º¬SID)
+Parameters: 	ui8_pInd(ä¸å«SID)
+				ui8_pRes(ä¸å«SID)
 				ui16_pResLen
 
 Return:       	boolean
 
-Return Values:  E_OK		ÈÎÎñÍê³É
-				E_NOT_OK	ÈÎÎñÎ´Íê³É
+Return Values:  E_OK		ä»»åŠ¡å®Œæˆ
+				E_NOT_OK	ä»»åŠ¡æœªå®Œæˆ
 
 Remarks:
 

@@ -2,47 +2,50 @@
 #include "..\User\Uds_User_Include.h"
 
 
-/*SID RDBI·şÎñ*/
+/*SID RDBIæœåŠ¡*/
 const	Struct_Uds_SID_RDBI	st_Uds_SID_RDBI[UDS_SID_RDBI_DID_NUMBER] =
 {
 		{
 			0xF160,									
-			UdsFunc_SID_RDBI_DID_F160_Callback		/*»Øµ÷º¯Êı*/
+			UdsFunc_SID_RDBI_DID_F160_Callback		/*å›è°ƒå‡½æ•°*/
 		},
 		{
 			0xF183,									
-			UdsFunc_SID_RDBI_DID_F183_Callback		/*»Øµ÷º¯Êı*/
+			UdsFunc_SID_RDBI_DID_F183_Callback		/*å›è°ƒå‡½æ•°*/
 		},
 		{
 			0xF184,									
-			UdsFunc_SID_RDBI_DID_F184_Callback		/*»Øµ÷º¯Êı*/
+			UdsFunc_SID_RDBI_DID_F184_Callback		/*å›è°ƒå‡½æ•°*/
 		},
 		{
 			0xF199,									
-			UdsFunc_SID_RDBI_DID_F199_Callback		/*»Øµ÷º¯Êı*/
+			UdsFunc_SID_RDBI_DID_F199_Callback		/*å›è°ƒå‡½æ•°*/
 		},
 		{
 			0xF191,
-			UdsFunc_SID_RDBI_DID_F191_Callback		/*»Øµ÷º¯Êı*/
+			UdsFunc_SID_RDBI_DID_F191_Callback		/*å›è°ƒå‡½æ•°*/
 		},
 		{
 			0xF189,
-			UdsFunc_SID_RDBI_DID_F189_Callback		/*»Øµ÷º¯Êı*/
+			UdsFunc_SID_RDBI_DID_F189_Callback		/*å›è°ƒå‡½æ•°*/
 		},
+        {0xF18AU, UdsFunc_SID_RDBI_DID_F18A_Callback},
+        {0xF187U, UdsFunc_SID_RDBI_DID_F187_Callback},
+        {0xF197U, UdsFunc_SID_RDBI_DID_F197_Callback},
 };
 
 /*************************************************************************/
 /*
 Function:		void UdsFunc_SID_RDBI_Analysis(uint8 *ui8_pInd, uint16 ui16_IndLen)
 
-Description: 	´Ëº¯ÊıÓÃÓÚ½âÎöSID_RDBI·şÎñ
+Description: 	æ­¤å‡½æ•°ç”¨äºè§£æSID_RDBIæœåŠ¡
 
-Parameters: 	ui8_pInd(²»º¬SID)
-				ui16_IndLen(²»º¬SID)
+Parameters: 	ui8_pInd(ä¸å«SID)
+				ui16_IndLen(ä¸å«SID)
 
 Return:       	void
 
-Return Values:  ÎŞ
+Return Values:  æ— 
 
 Remarks:
 
@@ -50,12 +53,12 @@ Example:
 */
 void UdsFunc_SID_RDBI_Analysis(uint8 *ui8_pInd, uint16 ui16_IndLen)
 {
-	uint8	ui8_Loop_1;	/*Ñ­»·¼ÆÊıÆ÷*/
+	uint8	ui8_Loop_1;	/*å¾ªç¯è®¡æ•°å™¨*/
 	uint16	ui16_DID;	/*DID*/
 	
-	ui16_DID = (uint16)ui8_pInd[0U] * 0x100U + ui8_pInd[1U];	/*´ÓTP²ãÈ¡·şÎñÊı¾İID*/
+	ui16_DID = (uint16)ui8_pInd[0U] * 0x100U + ui8_pInd[1U];	/*ä»TPå±‚å–æœåŠ¡æ•°æ®ID*/
 
-	/*²éÑ¯Æ¥ÅäDIDºÅ*/
+	/*æŸ¥è¯¢åŒ¹é…DIDå·*/
 	for(ui8_Loop_1 = 0U; ui8_Loop_1 < UDS_SID_RDBI_DID_NUMBER; ui8_Loop_1++)
 	{
 		if(ui16_DID == st_Uds_SID_RDBI[ui8_Loop_1].ui16_DID)
@@ -63,13 +66,13 @@ void UdsFunc_SID_RDBI_Analysis(uint8 *ui8_pInd, uint16 ui16_IndLen)
 			break;
 		}
 	}
-	if(ui8_Loop_1 < UDS_SID_RDBI_DID_NUMBER)	/*²éµ½·ûºÏµÄDIDºÅ*/
+	if(ui8_Loop_1 < UDS_SID_RDBI_DID_NUMBER)	/*æŸ¥åˆ°ç¬¦åˆçš„DIDå·*/
 	{
-		st_Uds_Dcm_Info.ui8_Cur_Task = UDS_TASK_SID_RDBI;	/*µ±Ç°ÎªWriteDataByIdentifierÈÎÎñ*/
+		st_Uds_Dcm_Info.ui8_Cur_Task = UDS_TASK_SID_RDBI;	/*å½“å‰ä¸ºWriteDataByIdentifierä»»åŠ¡*/
 	}
 	else
 	{
-		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*Êı¾İÔ½½ç´íÎóÏìÓ¦*/
+		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 	}
 }
 
@@ -78,16 +81,16 @@ void UdsFunc_SID_RDBI_Analysis(uint8 *ui8_pInd, uint16 ui16_IndLen)
 Function:		boolean UdsFunc_SID_RDBI_Appl_Deal
 				(uint8 *ui8_pInd, uint8 *ui8_pRes, uint16 *ui16_pResLen)
 
-Description: 	´Ëº¯ÊıÓÃÓÚ´¦ÀíSID_RDBIÓ¦ÓÃ²ãÈÎÎñ
+Description: 	æ­¤å‡½æ•°ç”¨äºå¤„ç†SID_RDBIåº”ç”¨å±‚ä»»åŠ¡
 
-Parameters: 	ui8_pInd(²»º¬SID)
-				ui8_pRes(²»º¬SID)
+Parameters: 	ui8_pInd(ä¸å«SID)
+				ui8_pRes(ä¸å«SID)
 				ui16_pResLen
 
 Return:       	boolean
 
-Return Values:  E_OK		ÈÎÎñÍê³É
-				E_NOT_OK	ÈÎÎñÎ´Íê³É
+Return Values:  E_OK		ä»»åŠ¡å®Œæˆ
+				E_NOT_OK	ä»»åŠ¡æœªå®Œæˆ
 
 Remarks:
 
@@ -95,13 +98,13 @@ Example:
 */
 boolean UdsFunc_SID_RDBI_Appl_Deal(uint8 *ui8_pInd, uint8 *ui8_pRes, uint16 *ui16_pResLen)
 {
-	uint8	ui8_Loop_1;	/*Ñ­»·¼ÆÊıÆ÷*/
+	uint8	ui8_Loop_1;	/*å¾ªç¯è®¡æ•°å™¨*/
 	uint16	ui16_DID;	/*DID*/
 	boolean	b_Return;
 
-	ui16_DID = (uint16)ui8_pInd[0U] * 0x100U + ui8_pInd[1U];	/*´ÓTP²ãÈ¡·şÎñÊı¾İID*/
+	ui16_DID = (uint16)ui8_pInd[0U] * 0x100U + ui8_pInd[1U];	/*ä»TPå±‚å–æœåŠ¡æ•°æ®ID*/
 
-	/*²éÑ¯Æ¥Åä×Ó¹¦ÄÜºÅ*/
+	/*æŸ¥è¯¢åŒ¹é…å­åŠŸèƒ½å·*/
 	for(ui8_Loop_1 = 0U; ui8_Loop_1 < UDS_SID_RDBI_DID_NUMBER; ui8_Loop_1++)
 	{
 		if(ui16_DID == st_Uds_SID_RDBI[ui8_Loop_1].ui16_DID)
@@ -110,20 +113,20 @@ boolean UdsFunc_SID_RDBI_Appl_Deal(uint8 *ui8_pInd, uint8 *ui8_pRes, uint16 *ui1
 		}
 	}
 	
-	if(ui8_Loop_1 < UDS_SID_RDBI_DID_NUMBER)	/*²éµ½·ûºÏµÄDIDºÅ*/
+	if(ui8_Loop_1 < UDS_SID_RDBI_DID_NUMBER)	/*æŸ¥åˆ°ç¬¦åˆçš„DIDå·*/
 	{
-		b_Return = st_Uds_SID_RDBI[ui8_Loop_1].pFunc(&ui8_pRes[2U], &ui16_pResLen[0U]);	/*Ö´ĞĞ×Ó¹¦ÄÜÈÎÎñ*/
+		b_Return = st_Uds_SID_RDBI[ui8_Loop_1].pFunc(&ui8_pRes[2U], &ui16_pResLen[0U]);	/*æ‰§è¡Œå­åŠŸèƒ½ä»»åŠ¡*/
 
-		if(st_Uds_Response.ui8_ResCode == UDS_RES_CODE_PR)	/*ÅĞ¶ÏÊÇ·ñÕıÏìÓ¦*/
+		if(st_Uds_Response.ui8_ResCode == UDS_RES_CODE_PR)	/*åˆ¤æ–­æ˜¯å¦æ­£å“åº”*/
 		{
-			ui8_pRes[0U] = (uint8)(ui16_DID / 0x100U);	/*»ØÓ¦DIDºÅ*/
-			ui8_pRes[1U] = (uint8)(ui16_DID);			/*»ØÓ¦DIDºÅ*/
-			ui16_pResLen[0U] += 2U;						/*Ôö¼ÓDID×Ö½Ú³¤¶È*/
+			ui8_pRes[0U] = (uint8)(ui16_DID / 0x100U);	/*å›åº”DIDå·*/
+			ui8_pRes[1U] = (uint8)(ui16_DID);			/*å›åº”DIDå·*/
+			ui16_pResLen[0U] += 2U;						/*å¢åŠ DIDå­—èŠ‚é•¿åº¦*/
 		}
 	}
 	else
 	{
-		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*Êı¾İÔ½½ç´íÎóÏìÓ¦*/
+		st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;	/*æ•°æ®è¶Šç•Œé”™è¯¯å“åº”*/
 		b_Return = E_OK;
 	}
 

@@ -1,12 +1,13 @@
 
 #include "Uds_User_Include.h"
+#include "PartInfo.h"
 
 //
 //const	uint8	ui8_Boot_Version[4U] = {'B','T','\xAA','\x55'};
-//¹¤³§Ä£Ê½£¬°²È«Ëã·¨µÄÖÖ×Ó¼°ÃØÔ¿¾ùÎª0
+//å·¥å‚æ¨¡å¼ï¼Œå®‰å…¨ç®—æ³•çš„ç§å­åŠç§˜é’¥å‡ä¸º0
 const uint8 ui8_Boot_Version[4U] = {'B','T','\x00','\x01'};
 
-//BootLoader°æ±¾ĞÅÏ¢
+//BootLoaderç‰ˆæœ¬ä¿¡æ¯
 #define RDID_F183_LEN 10U
 const uint8 ui8_Uds_SID_RDBI_DID_F183[RDID_F183_LEN] __at(0xC03F30U)
 	= {'B','t','A','b','s','V','5','.','1','0'};
@@ -17,15 +18,15 @@ const u8 swVer[10] = "01.01.00  "; //F189
 Function:		void UdsFunc_SID_RDBI_DID_F160_Callback
 				(uint8 *ui8_pRes, uint16 *ui16_pResLen)
 
-Description: 	´Ëº¯ÊıÓÃÓÚSID_RDBI_DID_F160·şÎñ»Øµ÷
+Description: 	æ­¤å‡½æ•°ç”¨äºSID_RDBI_DID_F160æœåŠ¡å›è°ƒ
 
-Parameters: 	ui8_pRes(²»º¬SIDºÍDID)
-				ui16_pResLen(²»º¬SIDºÍDID)
+Parameters: 	ui8_pRes(ä¸å«SIDå’ŒDID)
+				ui16_pResLen(ä¸å«SIDå’ŒDID)
 
 Return:       	boolean
 
-Return Values:  E_OK		ÈÎÎñÍê³É
-				E_NOT_OK	ÈÎÎñÎ´Íê³É
+Return Values:  E_OK		ä»»åŠ¡å®Œæˆ
+				E_NOT_OK	ä»»åŠ¡æœªå®Œæˆ
 
 Remarks:
 
@@ -36,11 +37,11 @@ boolean UdsFunc_SID_RDBI_DID_F160_Callback
 {
 	boolean	b_Return;
 
-	/*»ØÓ¦Êı¾İ*/
+	/*å›åº”æ•°æ®*/
 	ui16_pResLen[0U] = 2U;
 	ui8_pRes[0U] = ui8_Boot_Version[2U];
 	ui8_pRes[1U] = ui8_Boot_Version[3U];
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 
 	b_Return = E_OK;
 
@@ -52,12 +53,12 @@ boolean UdsFunc_SID_RDBI_DID_F183_Callback
 {
 	boolean	b_Return;
 	uint8 i;
-	/*»ØÓ¦Êı¾İ*/
+	/*å›åº”æ•°æ®*/
 	ui16_pResLen[0U] = RDID_F183_LEN;
 	for(i=0;i<RDID_F183_LEN;i++)
 		ui8_pRes[i] = ui8_Uds_SID_RDBI_DID_F183[i];
 
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 
 	b_Return = E_OK;
 
@@ -69,12 +70,12 @@ boolean UdsFunc_SID_RDBI_DID_F184_Callback
 {
 	boolean	b_Return;
 	uint8 i;
-	/*»ØÓ¦Êı¾İ*/
+	/*å›åº”æ•°æ®*/
 	ui16_pResLen[0U] = WDID_F184_LEN;
 	for(i=0;i<WDID_F184_LEN;i++)
 		ui8_pRes[i] = ui8_Uds_WDBI_DID_F184_PTR[i];
 
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 
 	b_Return = E_OK;
 
@@ -86,50 +87,80 @@ boolean UdsFunc_SID_RDBI_DID_F199_Callback
 {
 	boolean	b_Return;
 	uint8 i;
-	/*»ØÓ¦Êı¾İ*/
+	/*å›åº”æ•°æ®*/
 	ui16_pResLen[0U] = WDID_F199_LEN;
 	for(i=0;i<WDID_F199_LEN;i++)
 		ui8_pRes[i] = ui8_Uds_WDBI_DID_F199_PTR[i];
 
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*æ­£å“åº”*/
 
 	b_Return = E_OK;
 
 	return	b_Return;
 }
 
-boolean UdsFunc_SID_RDBI_DID_F191_Callback
-	(uint8 *ui8_pRes, uint16 *ui16_pResLen)
+/* New part-information DIDs belong to the Foton (non-Cortex) path. */
+static boolean PartInfo_Reply(uint16 did, uint8 *data, uint16 *length)
 {
-	boolean	b_Return;
-	uint8 i;
-	/*»ØÓ¦Êı¾İ*/
-	ui16_pResLen[0U] = 10;
-    for(i =0;i<=10;i++)
+    *length = 0U;
+    if(Get_BootProtocolType() == BootProtocolCortex)
     {
-    	ui8_pRes[i] = hwVer[i];
+        st_Uds_Response.ui8_ResCode = UDS_RES_CODE_ROOR;
     }
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
-
-	b_Return = E_OK;
-
-	return	b_Return;
+    else if(PartInfo_Read(did, data, length) == TRUE)
+    {
+        st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;
+    }
+    else
+    {
+        st_Uds_Response.ui8_ResCode = UDS_RES_CODE_CNC;
+    }
+    return E_OK;
 }
 
-boolean UdsFunc_SID_RDBI_DID_F189_Callback
-	(uint8 *ui8_pRes, uint16 *ui16_pResLen)
+boolean UdsFunc_SID_RDBI_DID_F191_Callback(uint8 *data, uint16 *length)
 {
-	boolean	b_Return;
-	uint8 i;
-	/*»ØÓ¦Êı¾İ*/
-	ui16_pResLen[0U] = 10;
-    for(i =0;i<=10;i++)
+    uint16 i;
+    if(Get_BootProtocolType() != BootProtocolCortex)
     {
-    	ui8_pRes[i] = swVer[i];
+        return PartInfo_Reply(0xF191U, data, length);
     }
-	st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;	/*ÕıÏìÓ¦*/
+    *length = 10U;
+    for(i = 0U; i < 10U; i++)
+    {
+        data[i] = hwVer[i];
+    }
+    st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;
+    return E_OK;
+}
 
-	b_Return = E_OK;
+boolean UdsFunc_SID_RDBI_DID_F189_Callback(uint8 *data, uint16 *length)
+{
+    uint16 i;
+    if(Get_BootProtocolType() != BootProtocolCortex)
+    {
+        return PartInfo_Reply(0xF189U, data, length);
+    }
+    *length = 10U;
+    for(i = 0U; i < 10U; i++)
+    {
+        data[i] = swVer[i];
+    }
+    st_Uds_Response.ui8_ResCode = UDS_RES_CODE_PR;
+    return E_OK;
+}
 
-	return	b_Return;
+boolean UdsFunc_SID_RDBI_DID_F18A_Callback(uint8 *data, uint16 *length)
+{
+    return PartInfo_Reply(0xF18AU, data, length);
+}
+
+boolean UdsFunc_SID_RDBI_DID_F187_Callback(uint8 *data, uint16 *length)
+{
+    return PartInfo_Reply(0xF187U, data, length);
+}
+
+boolean UdsFunc_SID_RDBI_DID_F197_Callback(uint8 *data, uint16 *length)
+{
+    return PartInfo_Reply(0xF197U, data, length);
 }

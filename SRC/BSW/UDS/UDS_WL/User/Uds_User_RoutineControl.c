@@ -1,5 +1,6 @@
 
 #include "Uds_User_Include.h"
+#include "PartInfo.h"
 #include "WDT.h"
 
 extern boolean ProFinishFlag;
@@ -401,15 +402,18 @@ boolean UdsFunc_SID_RC_DID_FF01_Callback_QC
 	(uint8 CtrlOpt, uint8 *ui8_pInd, uint8 *ui8_pRes, uint16 *ui16_pResLen)
 {
     boolean b_Return;
+    ui8_pRes[0U] = 0x01U;
     if(st_Uds_SID_TD_Info.b_AppCodeVerifyOkFlag == TRUE)
-	{
-  	  ExtProgReq_FinishHandle();
-	  ui8_pRes[0U] = 0x00;
-	}
-	else
-	{
-	  ui8_pRes[0U] = 0x01;
-	}
+    {
+        CAN_vTx78();
+        if(PartInfo_Update() == TRUE)
+        {
+            if(ExtProgReq_FinishHandle() == TRUE)
+            {
+                ui8_pRes[0U] = 0x00U;
+            }
+        }
+    }
 
     /*回应数据*/
 	ui16_pResLen[0U] = 1U;

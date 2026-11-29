@@ -20,29 +20,29 @@ extern Fls_WriteDIDPara  BootDIDPara;
 #define     BootProtocolCortex      	1
 #define     BootProtocolManu        	2
 
-//Ìø×ªµ½ApplÇøÓò´úÂë
+//è·³è½¬åˆ°ApplåŒºåŸŸä»£ç 
 void BOOT_vJumpApp(void);
 
-//¸´Î»º¯Êý
+//å¤ä½å‡½æ•°
 void MCU_SoftReset(void);
 
 void BOOT_vDoReset(void);
 
-//ÅÐ¶¨²¢Ö´ÐÐÌø×ªAPP£¬Ó¦·ÅÔÚMAINº¯Êý×î¿ªÊ¼
+//åˆ¤å®šå¹¶æ‰§è¡Œè·³è½¬APPï¼Œåº”æ”¾åœ¨MAINå‡½æ•°æœ€å¼€å§‹
 void BOOT_vInit(void);
 
-//×¼±¸½øÈëUDSÕï¶Ï£¬¿ªÊ¼³õÊ¼»¯¡£Ó¦·ÅÔÚÓ²¼þ³õÊ¼»¯ºóÃæ
+//å‡†å¤‡è¿›å…¥UDSè¯Šæ–­ï¼Œå¼€å§‹åˆå§‹åŒ–ã€‚åº”æ”¾åœ¨ç¡¬ä»¶åˆå§‹åŒ–åŽé¢
 void BOOT_vUdsInit(void);
 
-//BOOTÖ÷³ÌÐò1msÑ­»·º¯Êý
+//BOOTä¸»ç¨‹åº1mså¾ªçŽ¯å‡½æ•°
 void BOOT_HOOK_0d125ms(void);
 
-//CAN³õÊ¼»¯
+//CANåˆå§‹åŒ–
 void CAN_vUdsInit(void);
 void CheckUserProFlag(void);
 void Get_ExtProgReq_AppValid_Flag(void);
 void ExtProgReq(void);
-void ExtProgReq_FinishHandle(void);
+boolean ExtProgReq_FinishHandle(void);
 void ExtProgReq();
 
 #endif

@@ -7,15 +7,15 @@
 Function:		void UdsFunc_SID_RDBI_DID_F160_Callback
 				(uint8 *ui8_pRes, uint16 *ui16_pResLen)
 
-Description: 	´Ëº¯ÊıÓÃÓÚSID_RDBI_DID_F160·şÎñ»Øµ÷
+Description: 	æ­¤å‡½æ•°ç”¨äºSID_RDBI_DID_F160æœåŠ¡å›è°ƒ
 
-Parameters: 	ui8_pRes(²»º¬SIDºÍSubID)
+Parameters: 	ui8_pRes(ä¸å«SIDå’ŒSubID)
 				ui16_pResLen
 
 Return:       	boolean
 
-Return Values:  E_OK		ÈÎÎñÍê³É
-				E_NOT_OK	ÈÎÎñÎ´Íê³É
+Return Values:  E_OK		ä»»åŠ¡å®Œæˆ
+				E_NOT_OK	ä»»åŠ¡æœªå®Œæˆ
 
 Remarks:
 
@@ -39,3 +39,7 @@ extern	boolean UdsFunc_SID_RDBI_DID_F191_Callback
 extern	boolean UdsFunc_SID_RDBI_DID_F189_Callback
 	(uint8 *ui8_pRes, uint16 *ui16_pResLen);
 
+
+extern boolean UdsFunc_SID_RDBI_DID_F18A_Callback(uint8*, uint16*);
+extern boolean UdsFunc_SID_RDBI_DID_F187_Callback(uint8*, uint16*);
+extern boolean UdsFunc_SID_RDBI_DID_F197_Callback(uint8*, uint16*);

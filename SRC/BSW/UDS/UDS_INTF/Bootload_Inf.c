@@ -6,7 +6,7 @@ extern void ClearAppValidFlag(void);
 extern void BOOT_ApplIsValid_goApp(void);
 extern void BOOT_HardReset_goApp(void);
 
-//ÓÃÓÚ¸´Î»×î³õÊ¼Ê±ÅĞ¶¨ÊÇ·ñÁ¢¼´½øÈëAPP
+//ç”¨äºå¤ä½æœ€åˆå§‹æ—¶åˆ¤å®šæ˜¯å¦ç«‹å³è¿›å…¥APP
 boolean  ExtProgReqFlag = FALSE;
 boolean  AppIsValidFlag = FALSE;
 
@@ -17,7 +17,7 @@ Fls_WriteDIDPara  BootDIDPara;
 
 ////////////////////////////////////////////////////////////////////////////////////////////
 u16 AdcReadRegValue = 0;
-//Ìø×ªµ½Ó¦ÓÃ³ÌĞò
+//è·³è½¬åˆ°åº”ç”¨ç¨‹åº
 void BOOT_vJumpApp(void)
 {
 	 //DisableInterrupts;
@@ -44,11 +44,11 @@ void MCU_SoftReset(void)
 	SCU_SWRSTCON |= 0x0003;
 	VECSEG = 0xC0;
 	MAIN_vLockProtecReg();
-	PSW_IEN = 0; //¹Ø±Õ×ÜÖĞ¶Ï
+	PSW_IEN = 0; //å…³é—­æ€»ä¸­æ–­
 	__asm( "SRST" );
 }
 
-//¸´Î» ¿´ÃÅ¹·¸´Î»
+//å¤ä½ çœ‹é—¨ç‹—å¤ä½
 void BOOT_vDoReset(void)
 {
 #if(Power_Type==Power_SBC1076)
@@ -59,12 +59,12 @@ void BOOT_vDoReset(void)
 #endif
 }
 /*********************************************************************************************
-*º¯ÊıÃû    :
-*¹¦ÄÜ      :¼ì²âÓÃ»§³ÌĞòÇøÊÇ·ñÏÂÔØÍê³É
-*ÊäÈë      :
-*·µ»Ø      :
-*±¸×¢      :
-*ÈÕÆÚ      :
+*å‡½æ•°å    :
+*åŠŸèƒ½      :æ£€æµ‹ç”¨æˆ·ç¨‹åºåŒºæ˜¯å¦ä¸‹è½½å®Œæˆ
+*è¾“å…¥      :
+*è¿”å›      :
+*å¤‡æ³¨      :
+*æ—¥æœŸ      :
 **********************************************************************************************/
 void CheckUserProFlag(void) //0xFFFE0F
 {
@@ -79,10 +79,10 @@ void CheckUserProFlag(void) //0xFFFE0F
    AppExtProgReqFlag = *(u16*)(APP_ExtProgFlag_ADDR);
    if(AppExtProgReqFlag == 0x5a5a)
    {
-       ExtProgReqFlag = TRUE;//ÓĞÍâ²¿±à³ÌÇëÇó
+       ExtProgReqFlag = TRUE;//æœ‰å¤–éƒ¨ç¼–ç¨‹è¯·æ±‚
        *(u16*)APP_ExtProgFlag_ADDR = 0;
        AppIsValidFlag = FALSE;
-       st_Uds_SID_DSC_Info.ui8_Active_Session = UDS_PROGRAMMING_SESSION_ACTIVE;//ÓĞÍâ²¿±à³ÌÇëÇó£¬½«»á»°Ä£Ê½ÉèÖÃÎª±à³ÌÄ£Ê½
+       st_Uds_SID_DSC_Info.ui8_Active_Session = UDS_PROGRAMMING_SESSION_ACTIVE;//æœ‰å¤–éƒ¨ç¼–ç¨‹è¯·æ±‚ï¼Œå°†ä¼šè¯æ¨¡å¼è®¾ç½®ä¸ºç¼–ç¨‹æ¨¡å¼
        st_Uds_Dcm_Info.ui16_S3_Timer = UDS_S3_SERVER_MAX;
 
    }
@@ -110,30 +110,75 @@ void CheckUserProFlag(void) //0xFFFE0F
 
 }
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-void ExtProgReq_FinishHandle(void) //UdsFunc_SID_RC_DID_FF01_CallbackÖĞµ÷ÓÃ
+boolean ExtProgReq_FinishHandle(void)
 {
-	BootDIDPara.AppValidFlag[0] = 0x12;
-	BootDIDPara.AppValidFlag[1] = 0x34;
-	BootDIDPara.AppValidFlag[2] = 0x56;
-	BootDIDPara.AppValidFlag[3] = 0x78;
-	if(BootDIDPara.ProgCounter < 255)
-	{
-	   BootDIDPara.ProgCounter++;
-	}
-	(void)Fls_Write(FLASH_APPVALIDFLAG_ADDRESS,(u8*)&BootDIDPara,128);
+    uint16 oldCounter;
+    uint16 i;
+    uint8 *page;
+    uint8 error;
+    uint8 irq;
 
-	/*¸´Î»*/
-//	st_Uds_SID_ER_Info.b_HardResetFlag = TRUE;		/*Ó²¼ş¸´Î»±êÖ¾ÓĞĞ§*/
-//	st_Uds_SID_ER_Info.u8_HardResetCnt = 200;
-//	CAN_vUdsTxSt_Reset();
+    /* A repeated successful FF01 must not program the status page again. */
+    if((Fls_Read(FLASH_AppValidFlag_ADDRESS) == 0x12U) &&
+       (Fls_Read(FLASH_AppValidFlag_ADDRESS + 1UL) == 0x34U) &&
+       (Fls_Read(FLASH_AppValidFlag_ADDRESS + 2UL) == 0x56U) &&
+       (Fls_Read(FLASH_AppValidFlag_ADDRESS + 3UL) == 0x78U))
+    {
+        return TRUE;
+    }
+
+    oldCounter = BootDIDPara.ProgCounter;
+    BootDIDPara.AppValidFlag[0] = 0x12U;
+    BootDIDPara.AppValidFlag[1] = 0x34U;
+    BootDIDPara.AppValidFlag[2] = 0x56U;
+    BootDIDPara.AppValidFlag[3] = 0x78U;
+    if(BootDIDPara.ProgCounter < 255U)
+    {
+        BootDIDPara.ProgCounter++;
+    }
+
+    page = (uint8*)&BootDIDPara;
+    irq = (uint8)PSW_IEN;
+    DisableInterrupts;
+    error = (uint8)Flash_ProgramPage(FLASH_APPVALIDFLAG_ADDRESS, page);
+    PSW_IEN = irq;
+    if(error == 0U)
+    {
+        for(i = 0U; i < PAGE_SIZE; i++)
+        {
+            if(Fls_Read(FLASH_APPVALIDFLAG_ADDRESS + (uint32)i) != page[i])
+            {
+                error = 1U;
+                break;
+            }
+        }
+    }
+
+    if(error != 0U)
+    {
+        /* Do not leave a partly programmed status page as a valid APP.
+           If this erase itself fails, flash integrity cannot be guaranteed. */
+        irq = (uint8)PSW_IEN;
+        DisableInterrupts;
+        (void)Flash_erase_page(FLASH_APPVALIDFLAG_ADDRESS);
+        PSW_IEN = irq;
+        BootDIDPara.ProgCounter = oldCounter;
+        for(i = 0U; i < 4U; i++)
+        {
+            BootDIDPara.AppValidFlag[i] = 0xFFU;
+        }
+        AppIsValidFlag = FALSE;
+        return FALSE;
+    }
+    return TRUE;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-void ExtProgReq(void) //UdsFunc_SID_RC_DID_FF01_CallbackÖĞµ÷ÓÃ
+void ExtProgReq(void) //UdsFunc_SID_RC_DID_FF01_Callbackä¸­è°ƒç”¨
 {
     if(AppIsValidFlag == TRUE)
     {
-        ExtProgReqFlag = TRUE;	//ÓĞÍâ²¿±à³ÌÇëÇó
+        ExtProgReqFlag = TRUE;	//æœ‰å¤–éƒ¨ç¼–ç¨‹è¯·æ±‚
         AppIsValidFlag = FALSE;
     }
 }
@@ -145,10 +190,10 @@ void ClearAppValidFlag(void)
 
 }
 
-//³õÊ¼ÉÏµçÑÓ³ÙbootStayTimeMsºó£¬½øÈëAPPµÄÅĞ¶¨
+//åˆå§‹ä¸Šç”µå»¶è¿ŸbootStayTimeMsåï¼Œè¿›å…¥APPçš„åˆ¤å®š
 void BOOT_ApplIsValid_goApp(void)
 {
-	//ÒªÇóÕï¶ÏÒÇ²»ÔÚÏß£¬²¢ÇÒApplÎ´¸üĞÂ¹ı
+	//è¦æ±‚è¯Šæ–­ä»ªä¸åœ¨çº¿ï¼Œå¹¶ä¸”Applæœªæ›´æ–°è¿‡
 	//if((st_Uds_SID_TP_Info.b_TesterPresentFlag == FALSE) && (st_Uds_SID_TD_Info.b_ApplRefreashedFlag == FALSE))
 	//if(st_Uds_SID_TD_Info.b_ApplRefreashedFlag == FALSE)
 	if(st_Uds_SID_DSC_Info.ui8_Active_Session == UDS_DEFAULT_SESSION_ACTIVE)
@@ -161,7 +206,7 @@ void BOOT_ApplIsValid_goApp(void)
 }
 
 
-//BOOTµÄUDSÕï¶ÏÔÚ½ÓÊÕ¸´Î»ÃüÁîºó½øÈëAPP£¬ÊµÊ±¼à²âUDS¸´Î»flag
+//BOOTçš„UDSè¯Šæ–­åœ¨æ¥æ”¶å¤ä½å‘½ä»¤åè¿›å…¥APPï¼Œå®æ—¶ç›‘æµ‹UDSå¤ä½flag
 void BOOT_HardReset_goApp(void)
 {
 	if(st_Uds_SID_ER_Info.b_HardResetFlag == TRUE)
@@ -171,7 +216,7 @@ void BOOT_HardReset_goApp(void)
 			st_Uds_SID_ER_Info.u8_HardResetCnt--;
 			if(st_Uds_SID_ER_Info.u8_HardResetCnt == 0)
 			{
-				if(CAN_vUdsTxDone()) //»Ø¸´µÄMOÒÑ·¢ËÍÍê³É£¿
+				if(CAN_vUdsTxDone()) //å›å¤çš„MOå·²å‘é€å®Œæˆï¼Ÿ
 				{
 					BOOT_vDoReset();
 				}
@@ -182,16 +227,16 @@ void BOOT_HardReset_goApp(void)
 
 //extern unsigned char cal_crc_table(unsigned char *ptr, unsigned char len) ;
 
-//×¼±¸½øÈëUDSÕï¶Ï£¬¿ªÊ¼³õÊ¼»¯¡£Ó¦·ÅÔÚÓ²¼ş³õÊ¼»¯ºóÃæ
+//å‡†å¤‡è¿›å…¥UDSè¯Šæ–­ï¼Œå¼€å§‹åˆå§‹åŒ–ã€‚åº”æ”¾åœ¨ç¡¬ä»¶åˆå§‹åŒ–åé¢
 void BOOT_vUdsInit(void)
 {
 	ProFinishFlag = FALSE;
-	UdsFunc_Init();				/*Uds³õÊ¼»¯*/
+	UdsFunc_Init();				/*Udsåˆå§‹åŒ–*/
 	CheckUserProFlag();
 	//ecc = cal_crc_table((u8*)FLASH_APPENTRY_ADDRESS,0x2d000);
 }
 uint8 ubData[8]={0,1,2,3,4,5,6,7};
-//BOOTÖ÷³ÌĞò1msÑ­»·º¯Êı
+//BOOTä¸»ç¨‹åº1mså¾ªç¯å‡½æ•°
 void BOOT_HOOK_0d125ms(void)
 {
 	static uint8 hasEntryEol=0;
@@ -201,20 +246,20 @@ void BOOT_HOOK_0d125ms(void)
 	static uint8 cnt10ms=0;
 
 #endif	
-	if(ExtProgReqFlag ==  FALSE)//Íâ²¿Ã»ÓĞ±à³ÌÇëÇó
+	if(ExtProgReqFlag ==  FALSE)//å¤–éƒ¨æ²¡æœ‰ç¼–ç¨‹è¯·æ±‚
 	{
         t_cyclecnt++;
         if(t_cyclecnt >= BootStayTimeMs)
         {
             t_cyclecnt= 0;
-            BOOT_ApplIsValid_goApp();		/*ÅĞ¶ÏApplÊÇ·ñÓĞĞ§£¬ÓĞĞ§¾Í¸´Î»Ìø×ªµ½ApplÖ´ĞĞ*/
+            BOOT_ApplIsValid_goApp();		/*åˆ¤æ–­Applæ˜¯å¦æœ‰æ•ˆï¼Œæœ‰æ•ˆå°±å¤ä½è·³è½¬åˆ°Applæ‰§è¡Œ*/
         }
 	}
 	ui32_Seed_Value++;
-	UdsFunc_Receiver_Task();			/*UdsÈÎÎñ´¦Àí*/
+	UdsFunc_Receiver_Task();			/*Udsä»»åŠ¡å¤„ç†*/
 	BOOT_HardReset_goApp();
 
-	//ÅĞ¶¨ÊÇ·ñÓĞ½øÈë¹ıÕï¶ÏÄ£Ê½
+	//åˆ¤å®šæ˜¯å¦æœ‰è¿›å…¥è¿‡è¯Šæ–­æ¨¡å¼
 //	if(st_Uds_SID_TP_Info.b_TesterPresentFlag == TRUE)
 //		hasEntryEol=1;
 //
